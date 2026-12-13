@@ -1,0 +1,3372 @@
+[
+ {
+  "id": "2",
+  "miteco_basin": "Duero",
+  "miteco_name": "Águeda",
+  "name": "Águeda",
+  "basin": "Duero",
+  "province": "Salamanca",
+  "river": "Águeda"
+ },
+ {
+  "id": "3",
+  "miteco_basin": "Duero",
+  "miteco_name": "Aguilar",
+  "name": "Aguilar de Campoo",
+  "basin": "Duero",
+  "province": "Palencia",
+  "river": "Pisuerga"
+ },
+ {
+  "id": "6",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Aceña",
+  "name": "La Aceña",
+  "basin": "Tajo",
+  "province": "Ávila",
+  "river": "Aceña (Fuensanta)"
+ },
+ {
+  "id": "8",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Agrio (Aznalcollar)",
+  "name": "El Agrio",
+  "basin": "Guadalquivir",
+  "province": "Sevilla",
+  "river": "Agrio"
+ },
+ {
+  "id": "9",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Aguascebas",
+  "name": "Aguascebas",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Aguascebas Chico"
+ },
+ {
+  "id": "14",
+  "miteco_basin": "Guadalete-Barbate",
+  "miteco_name": "Almodóvar",
+  "name": "Almodóvar",
+  "basin": "Guadalete-Barbate",
+  "province": "Cádiz",
+  "river": "Almodóvar"
+ },
+ {
+  "id": "19",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Aracena",
+  "name": "Aracena",
+  "basin": "Guadalquivir",
+  "province": "Huelva",
+  "river": "Ribera de Huelva"
+ },
+ {
+  "id": "20",
+  "miteco_basin": "Guadalete-Barbate",
+  "miteco_name": "Arcos de la Frontera",
+  "name": "Arcos",
+  "basin": "Guadalete-Barbate",
+  "province": "Cádiz",
+  "river": "Guadalete"
+ },
+ {
+  "id": "23",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Arenoso",
+  "name": "Arenoso",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Arenoso"
+ },
+ {
+  "id": "28",
+  "miteco_basin": "Guadalete-Barbate",
+  "miteco_name": "Barbate",
+  "name": "Barbate",
+  "basin": "Guadalete-Barbate",
+  "province": "Cádiz",
+  "river": "Barbate"
+ },
+ {
+  "id": "33",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Bembézar",
+  "name": "Bembézar",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Bembézar"
+ },
+ {
+  "id": "35",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Bermejales",
+  "name": "Los Bermejales",
+  "basin": "Guadalquivir",
+  "province": "Granada",
+  "river": "Cacín"
+ },
+ {
+  "id": "37",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Bolera, La",
+  "name": "La Bolera",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Guadalentín"
+ },
+ {
+  "id": "38",
+  "miteco_basin": "Guadalete-Barbate",
+  "miteco_name": "Bornos",
+  "name": "Bornos",
+  "basin": "Guadalete-Barbate",
+  "province": "Cádiz",
+  "river": "Guadalete"
+ },
+ {
+  "id": "39",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Breña II, La",
+  "name": "La Breña II",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Guadiato"
+ },
+ {
+  "id": "42",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Cala",
+  "name": "Cala",
+  "basin": "Guadalquivir",
+  "province": "Sevilla",
+  "river": "Ribera de Cala"
+ },
+ {
+  "id": "44",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Canales",
+  "name": "Canales",
+  "basin": "Guadalquivir",
+  "province": "Granada",
+  "river": "Genil"
+ },
+ {
+  "id": "50",
+  "miteco_basin": "Guadalete-Barbate",
+  "miteco_name": "Celemín",
+  "name": "Celemín",
+  "basin": "Guadalete-Barbate",
+  "province": "Cádiz",
+  "river": "Celemín"
+ },
+ {
+  "id": "56",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Colomera",
+  "name": "Colomera",
+  "basin": "Guadalquivir",
+  "province": "Granada",
+  "river": "Colomera"
+ },
+ {
+  "id": "62",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Cubillas",
+  "name": "Cubillas",
+  "basin": "Guadalquivir",
+  "province": "Granada",
+  "river": "Cubillas"
+ },
+ {
+  "id": "70",
+  "miteco_basin": "Duero",
+  "miteco_name": "Aldeadávila",
+  "name": "Aldeadávila",
+  "basin": "Duero",
+  "province": "Salamanca",
+  "river": "Duero"
+ },
+ {
+  "id": "71",
+  "miteco_basin": "Duero",
+  "miteco_name": "Almendra",
+  "name": "Almendra",
+  "basin": "Duero",
+  "province": "Salamanca",
+  "river": "Tormes"
+ },
+ {
+  "id": "73",
+  "miteco_basin": "Duero",
+  "miteco_name": "Arlanzón",
+  "name": "Arlanzón",
+  "basin": "Duero",
+  "province": "Burgos",
+  "river": "Arlanzón"
+ },
+ {
+  "id": "77",
+  "miteco_basin": "Duero",
+  "miteco_name": "Burgomillodo",
+  "name": "Burgomillodo",
+  "basin": "Duero",
+  "province": "Segovia",
+  "river": "Duratón"
+ },
+ {
+  "id": "78",
+  "miteco_basin": "Duero",
+  "miteco_name": "Camporredondo",
+  "name": "Camporredondo",
+  "basin": "Duero",
+  "province": "Palencia",
+  "river": "Carrión"
+ },
+ {
+  "id": "80",
+  "miteco_basin": "Duero",
+  "miteco_name": "Castro",
+  "name": "Castro",
+  "basin": "Duero",
+  "province": "Zamora",
+  "river": "Duero"
+ },
+ {
+  "id": "81",
+  "miteco_basin": "Duero",
+  "miteco_name": "Cernadilla",
+  "name": "Cernadilla",
+  "basin": "Duero",
+  "province": "Zamora",
+  "river": "Tera"
+ },
+ {
+  "id": "82",
+  "miteco_basin": "Duero",
+  "miteco_name": "Compuerto",
+  "name": "Compuerto",
+  "basin": "Duero",
+  "province": "Palencia",
+  "river": "Carrión"
+ },
+ {
+  "id": "86",
+  "miteco_basin": "Duero",
+  "miteco_name": "Requejada",
+  "name": "Requejada",
+  "basin": "Duero",
+  "province": "Palencia",
+  "river": "Pisuerga"
+ },
+ {
+  "id": "89",
+  "miteco_basin": "Duero",
+  "miteco_name": "Ricobayo",
+  "name": "Ricobayo",
+  "basin": "Duero",
+  "province": "Zamora",
+  "river": "Esla"
+ },
+ {
+  "id": "90",
+  "miteco_basin": "Duero",
+  "miteco_name": "Saucelle",
+  "name": "Saucelle",
+  "basin": "Duero",
+  "province": "Salamanca",
+  "river": "Duero"
+ },
+ {
+  "id": "91",
+  "miteco_basin": "Duero",
+  "miteco_name": "Serones",
+  "name": "Serones",
+  "basin": "Duero",
+  "province": "Ávila",
+  "river": "Voltoya"
+ },
+ {
+  "id": "95",
+  "miteco_basin": "Duero",
+  "miteco_name": "Úzquiza",
+  "name": "Uzquiza",
+  "basin": "Duero",
+  "province": "Burgos",
+  "river": "Arlanzón"
+ },
+ {
+  "id": "97",
+  "miteco_basin": "Duero",
+  "miteco_name": "Valparaíso",
+  "name": "Valparaiso",
+  "basin": "Duero",
+  "province": "Zamora",
+  "river": "Tera"
+ },
+ {
+  "id": "99",
+  "miteco_basin": "Duero",
+  "miteco_name": "Villagonzalo",
+  "name": "Villagonzalo",
+  "basin": "Duero",
+  "province": "Salamanca",
+  "river": "Tormes"
+ },
+ {
+  "id": "100",
+  "miteco_basin": "Duero",
+  "miteco_name": "Villalcampo",
+  "name": "Villalcampo",
+  "basin": "Duero",
+  "province": "Zamora",
+  "river": "Duero"
+ },
+ {
+  "id": "101",
+  "miteco_basin": "Duero",
+  "miteco_name": "Villameca",
+  "name": "Villameca",
+  "basin": "Duero",
+  "province": "León",
+  "river": "Tuerto-Valle (Tuerto)"
+ },
+ {
+  "id": "110",
+  "miteco_basin": "Duero",
+  "miteco_name": "Barrios de Luna",
+  "name": "Barrios de Luna",
+  "basin": "Duero",
+  "province": "León",
+  "river": "Órbigo - Luna (Luna)"
+ },
+ {
+  "id": "116",
+  "miteco_basin": "Duero",
+  "miteco_name": "Casares de Arbas",
+  "name": "Casares de Arbas",
+  "basin": "Duero",
+  "province": "León",
+  "river": "Casares"
+ },
+ {
+  "id": "118",
+  "miteco_basin": "Duero",
+  "miteco_name": "Castro de las Cogotas",
+  "name": "Castro de las Cogotas",
+  "basin": "Duero",
+  "province": "Ávila",
+  "river": "Adaja"
+ },
+ {
+  "id": "122",
+  "miteco_basin": "Duero",
+  "miteco_name": "Cervera",
+  "name": "Cervera",
+  "basin": "Duero",
+  "province": "Palencia",
+  "river": "Ribera"
+ },
+ {
+  "id": "125",
+  "miteco_basin": "Duero",
+  "miteco_name": "Cuerda del Pozo",
+  "name": "Cuerda del Pozo",
+  "basin": "Duero",
+  "province": "Soria",
+  "river": "Duero"
+ },
+ {
+  "id": "132",
+  "miteco_basin": "Duero",
+  "miteco_name": "Irueña",
+  "name": "Irueña",
+  "basin": "Duero",
+  "province": "Salamanca",
+  "river": "Águeda"
+ },
+ {
+  "id": "133",
+  "miteco_basin": "Duero",
+  "miteco_name": "Porma-(Juan Benet)",
+  "name": "Porma (Juan Benet)",
+  "basin": "Duero",
+  "province": "León",
+  "river": "Porma"
+ },
+ {
+  "id": "135",
+  "miteco_basin": "Duero",
+  "miteco_name": "Linares del Arroyo",
+  "name": "Linares del Arroyo",
+  "basin": "Duero",
+  "province": "Segovia",
+  "river": "Riaza"
+ },
+ {
+  "id": "139",
+  "miteco_basin": "Duero",
+  "miteco_name": "Agavanzal, Nª Sª de",
+  "name": "Nª Sª del Agavanzal",
+  "basin": "Duero",
+  "province": "Zamora",
+  "river": "Tera"
+ },
+ {
+  "id": "141",
+  "miteco_basin": "Duero",
+  "miteco_name": "Pontón Alto, El",
+  "name": "Pontón Alto",
+  "basin": "Duero",
+  "province": "Segovia",
+  "river": "Eresma"
+ },
+ {
+  "id": "143",
+  "miteco_basin": "Duero",
+  "miteco_name": "Puente Porto",
+  "name": "Puente Porto",
+  "basin": "Duero",
+  "province": "Zamora",
+  "river": "Segundera"
+ },
+ {
+  "id": "144",
+  "miteco_basin": "Duero",
+  "miteco_name": "Rábanos",
+  "name": "Los Rábanos",
+  "basin": "Duero",
+  "province": "Soria",
+  "river": "Duero"
+ },
+ {
+  "id": "145",
+  "miteco_basin": "Duero",
+  "miteco_name": "Riaño",
+  "name": "Riaño",
+  "basin": "Duero",
+  "province": "León",
+  "river": "Esla"
+ },
+ {
+  "id": "148",
+  "miteco_basin": "Duero",
+  "miteco_name": "San José",
+  "name": "San José",
+  "basin": "Duero",
+  "province": "Valladolid",
+  "river": "Duero"
+ },
+ {
+  "id": "151",
+  "miteco_basin": "Duero",
+  "miteco_name": "Santa Teresa",
+  "name": "Santa Teresa",
+  "basin": "Duero",
+  "province": "Salamanca",
+  "river": "Tormes"
+ },
+ {
+  "id": "158",
+  "miteco_basin": "Duero",
+  "miteco_name": "Vencías, Las",
+  "name": "Las Vencias",
+  "basin": "Duero",
+  "province": "Segovia",
+  "river": "Duratón"
+ },
+ {
+  "id": "165",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Albiña",
+  "name": "Albiña",
+  "basin": "Ebro",
+  "province": "Álava",
+  "river": "Albiña"
+ },
+ {
+  "id": "167",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Alloz",
+  "name": "Alloz",
+  "basin": "Ebro",
+  "province": "Navarra",
+  "river": "Salado"
+ },
+ {
+  "id": "184",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Barasona",
+  "name": "Barasona",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Ésera"
+ },
+ {
+  "id": "185",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Baserca",
+  "name": "Baserca",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Noguera Ribagorzana"
+ },
+ {
+  "id": "192",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Búbal",
+  "name": "Búbal",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Gállego"
+ },
+ {
+  "id": "194",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Calanda",
+  "name": "Calanda",
+  "basin": "Ebro",
+  "province": "Teruel",
+  "river": "Guadalope"
+ },
+ {
+  "id": "195",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Camarasa",
+  "name": "Camarasa",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Noguera Pallaresa"
+ },
+ {
+  "id": "206",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Caspe",
+  "name": "Caspe II",
+  "basin": "Ebro",
+  "province": "Zaragoza",
+  "river": "Guadalope"
+ },
+ {
+  "id": "208",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Cavallers",
+  "name": "Cavallers",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Noguera de Tort"
+ },
+ {
+  "id": "210",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Certescáns",
+  "name": "Certascán",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Noguera de Cardós"
+ },
+ {
+  "id": "215",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Ciurana",
+  "name": "Ciurana",
+  "basin": "Ebro",
+  "province": "Tarragona",
+  "river": "Ciurana"
+ },
+ {
+  "id": "220",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Cueva Foradada",
+  "name": "Cueva Foradada",
+  "basin": "Ebro",
+  "province": "Teruel",
+  "river": "Martín"
+ },
+ {
+  "id": "221",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Ebro",
+  "name": "Ebro",
+  "basin": "Ebro",
+  "province": "Cantabria",
+  "river": "Ebro"
+ },
+ {
+  "id": "222",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Enciso",
+  "name": "Enciso",
+  "basin": "Ebro",
+  "province": "La Rioja",
+  "river": "Cidacos"
+ },
+ {
+  "id": "224",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Escales",
+  "name": "Escales",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Noguera Ribagorzana"
+ },
+ {
+  "id": "225",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Sistema Escarra",
+  "name": "Sistema Escarra",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Escarra"
+ },
+ {
+  "id": "228",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Alcañiz (Estanca)",
+  "name": "Estanca Alcañiz",
+  "basin": "Ebro",
+  "province": "Teruel",
+  "river": "Derivación del Río Guadalope"
+ },
+ {
+  "id": "231",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Eúgui",
+  "name": "Eugui",
+  "basin": "Ebro",
+  "province": "Navarra",
+  "river": "Arga"
+ },
+ {
+  "id": "234",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Flix",
+  "name": "Flix",
+  "basin": "Ebro",
+  "province": "Tarragona",
+  "river": "Ebro"
+ },
+ {
+  "id": "241",
+  "miteco_basin": "Ebro",
+  "miteco_name": "González Lacasa",
+  "name": "Gonzale Lacasa",
+  "basin": "Ebro",
+  "province": "La Rioja",
+  "river": "Albercos"
+ },
+ {
+  "id": "244",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Grado, El",
+  "name": "El Grado",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Cinca"
+ },
+ {
+  "id": "249",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Guiamets",
+  "name": "Guiamets",
+  "basin": "Ebro",
+  "province": "Tarragona",
+  "river": "Asmat"
+ },
+ {
+  "id": "252",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Ip",
+  "name": "Ibón de Ip",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Ibón de Ip"
+ },
+ {
+  "id": "253",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Irabia",
+  "name": "Irabia",
+  "basin": "Ebro",
+  "province": "Navarra",
+  "river": "Irati"
+ },
+ {
+  "id": "255",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Itoiz",
+  "name": "Itoiz",
+  "basin": "Ebro",
+  "province": "Navarra",
+  "river": "Irati"
+ },
+ {
+  "id": "262",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Lanuza",
+  "name": "Lanuza",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Gállego"
+ },
+ {
+  "id": "265",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Laverné",
+  "name": "Laverne",
+  "basin": "Ebro",
+  "province": "Zaragoza",
+  "river": "Barranco Vitale"
+ },
+ {
+  "id": "274",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Llauset",
+  "name": "Llauset",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Llauset"
+ },
+ {
+  "id": "276",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Loteta (La)",
+  "name": "La Loteta",
+  "basin": "Ebro",
+  "province": "Zaragoza",
+  "river": "Arroyo Carrizal"
+ },
+ {
+  "id": "277",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Maidevera",
+  "name": "Maidevera",
+  "basin": "Ebro",
+  "province": "Zaragoza",
+  "river": "Aranda"
+ },
+ {
+  "id": "282",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Mansilla",
+  "name": "Mansilla",
+  "basin": "Ebro",
+  "province": "La Rioja",
+  "river": "Najerilla"
+ },
+ {
+  "id": "297",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Mediano",
+  "name": "Mediano",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Cinca"
+ },
+ {
+  "id": "298",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Mequinenza",
+  "name": "Mequinenza",
+  "basin": "Ebro",
+  "province": "Zaragoza",
+  "river": "Ebro"
+ },
+ {
+  "id": "302",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Moneva",
+  "name": "Moneva",
+  "basin": "Ebro",
+  "province": "Zaragoza",
+  "river": "Aguasvivas"
+ },
+ {
+  "id": "305",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Monteagudo",
+  "name": "Monteagudo",
+  "basin": "Ebro",
+  "province": "Soria",
+  "river": "Derivación del Río Najima"
+ },
+ {
+  "id": "309",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Montearagón",
+  "name": "Montearagón",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Flumen"
+ },
+ {
+  "id": "316",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Oliana",
+  "name": "Oliana",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Segre"
+ },
+ {
+  "id": "319",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Pajares",
+  "name": "Pajares",
+  "basin": "Ebro",
+  "province": "La Rioja",
+  "river": "Piqueras"
+ },
+ {
+  "id": "324",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Pena",
+  "name": "Peña",
+  "basin": "Ebro",
+  "province": "Teruel",
+  "river": "Pena"
+ },
+ {
+  "id": "325",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Peña, La",
+  "name": "La peña",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Gállego"
+ },
+ {
+  "id": "332",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Fernandina, La",
+  "name": "La Fernandina",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Guarrizas"
+ },
+ {
+  "id": "334",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Fresneda",
+  "name": "La Fresneda",
+  "basin": "Guadalquivir",
+  "province": "Ciudad Real",
+  "river": "Fresneda"
+ },
+ {
+  "id": "341",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Gergal",
+  "name": "Gérgal",
+  "basin": "Guadalquivir",
+  "province": "Sevilla",
+  "river": "Huelva"
+ },
+ {
+  "id": "342",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Giribaile",
+  "name": "Giribaile",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Guadalimar"
+ },
+ {
+  "id": "345",
+  "miteco_basin": "Guadalete-Barbate",
+  "miteco_name": "Guadalcacín II",
+  "name": "Guadalcacín",
+  "basin": "Guadalete-Barbate",
+  "province": "Cádiz",
+  "river": "Majaceite"
+ },
+ {
+  "id": "346",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Guadalén",
+  "name": "Guadalén",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Guadalén"
+ },
+ {
+  "id": "347",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Guadalmellato",
+  "name": "Guadalmellato",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Guadalmellato"
+ },
+ {
+  "id": "348",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Guadalmena",
+  "name": "Guadalmena",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Guadalmena"
+ },
+ {
+  "id": "359",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Huesna",
+  "name": "Huesna",
+  "basin": "Guadalquivir",
+  "province": "Sevilla",
+  "river": "Huesna"
+ },
+ {
+  "id": "360",
+  "miteco_basin": "Guadalete-Barbate",
+  "miteco_name": "Hurones, Los",
+  "name": "Los Hurones",
+  "basin": "Guadalete-Barbate",
+  "province": "Cádiz",
+  "river": "Majaceite"
+ },
+ {
+  "id": "361",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Iznájar",
+  "name": "Iznájar",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Genil"
+ },
+ {
+  "id": "362",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Jándula",
+  "name": "Jándula",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Jándula"
+ },
+ {
+  "id": "365",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "José Torán",
+  "name": "José Torán",
+  "basin": "Guadalquivir",
+  "province": "Sevilla",
+  "river": "Guadalbarcar"
+ },
+ {
+  "id": "379",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Martín Gonzalo",
+  "name": "Martín Gonzalo",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Martín"
+ },
+ {
+  "id": "383",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Melonares, Los",
+  "name": "Los Melonares",
+  "basin": "Guadalquivir",
+  "province": "Sevilla",
+  "river": "Viar"
+ },
+ {
+  "id": "388",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Minilla, La",
+  "name": "La Minilla",
+  "basin": "Guadalquivir",
+  "province": "Sevilla",
+  "river": "Ribera de Huelva"
+ },
+ {
+  "id": "393",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Montoro",
+  "name": "Montoro",
+  "basin": "Guadalquivir",
+  "province": "Ciudad Real",
+  "river": "Montoro"
+ },
+ {
+  "id": "397",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Negratín",
+  "name": "Negratín",
+  "basin": "Guadalquivir",
+  "province": "Granada",
+  "river": "Guadiana Menor"
+ },
+ {
+  "id": "409",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Pintado, El",
+  "name": "El Pintado",
+  "basin": "Guadalquivir",
+  "province": "Sevilla",
+  "river": "Viar"
+ },
+ {
+  "id": "414",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "El Portillo",
+  "name": "El Portillo",
+  "basin": "Guadalquivir",
+  "province": "Granada",
+  "river": "Castril"
+ },
+ {
+  "id": "417",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Puebla de Cazalla",
+  "name": "Puebla de Cazalla",
+  "basin": "Guadalquivir",
+  "province": "Sevilla",
+  "river": "Corbones"
+ },
+ {
+  "id": "419",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Puente Nuevo",
+  "name": "Puente Nuevo",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Guadiato"
+ },
+ {
+  "id": "420",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Quéntar",
+  "name": "Quéntar",
+  "basin": "Guadalquivir",
+  "province": "Granada",
+  "river": "Aguas Blancas"
+ },
+ {
+  "id": "421",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Quiebrajano",
+  "name": "Quiebrajano",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Quiebrajano"
+ },
+ {
+  "id": "429",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Retortillo",
+  "name": "Retortillo",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Retortillo"
+ },
+ {
+  "id": "431",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Rumblar",
+  "name": "Rumblar",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Rumblar"
+ },
+ {
+  "id": "435",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "San Clemente",
+  "name": "San Clemente",
+  "basin": "Guadalquivir",
+  "province": "Granada",
+  "river": "Guardal"
+ },
+ {
+  "id": "445",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "San Rafael de Navallana",
+  "name": "San Rafael de Navallana",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Guadalmellato"
+ },
+ {
+  "id": "447",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Sierra Boyera",
+  "name": "Sierra Boyera",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Guadiato"
+ },
+ {
+  "id": "455",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Torre del Águila",
+  "name": "Torre del Águila",
+  "basin": "Guadalquivir",
+  "province": "Sevilla",
+  "river": "Salado de Moron"
+ },
+ {
+  "id": "456",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Tranco de Beas",
+  "name": "Tranco de Beas",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Guadalquivir"
+ },
+ {
+  "id": "458",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Vadomojón",
+  "name": "Vadomojón",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Guadajoz"
+ },
+ {
+  "id": "459",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Víboras",
+  "name": "Víboras",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Víboras"
+ },
+ {
+  "id": "462",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Yeguas",
+  "name": "Yeguas",
+  "basin": "Guadalquivir",
+  "province": "Córdoba",
+  "river": "Yeguas"
+ },
+ {
+  "id": "463",
+  "miteco_basin": "Guadalete-Barbate",
+  "miteco_name": "Zahara-El Gastor",
+  "name": "Zahara - El Gastor",
+  "basin": "Guadalete-Barbate",
+  "province": "Cádiz",
+  "river": "Guadalete"
+ },
+ {
+  "id": "466",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Zufre",
+  "name": "Zufre",
+  "basin": "Guadalquivir",
+  "province": "Huelva",
+  "river": "Huelva"
+ },
+ {
+  "id": "468",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Aguijón, El",
+  "name": "El Aguijón",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Alcarrache"
+ },
+ {
+  "id": "471",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Alange",
+  "name": "Alange",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Matachel"
+ },
+ {
+  "id": "476",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Andévalo",
+  "name": "Andévalo",
+  "basin": "Guadiana",
+  "province": "Huelva",
+  "river": "Malagon-Cobica"
+ },
+ {
+  "id": "482",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Boquerón",
+  "name": "Boquerón",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "El Rosal"
+ },
+ {
+  "id": "483",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Brovales",
+  "name": "Brovales",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Brovales"
+ },
+ {
+  "id": "492",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Canchales",
+  "name": "Los Canchales",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Lácara"
+ },
+ {
+  "id": "493",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Cancho del Fresno",
+  "name": "Cancho del Fresno",
+  "basin": "Guadiana",
+  "province": "Cáceres",
+  "river": "Ruecas"
+ },
+ {
+  "id": "503",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Chanza",
+  "name": "Chanza",
+  "basin": "Guadiana",
+  "province": "Huelva",
+  "river": "Chanza"
+ },
+ {
+  "id": "504",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Cijara",
+  "name": "Cíjara",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Guadiana"
+ },
+ {
+  "id": "505",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "La Colada",
+  "name": "La Colada",
+  "basin": "Guadiana",
+  "province": "Córdoba",
+  "river": "Guadamatilla"
+ },
+ {
+  "id": "506",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Cornalbo",
+  "name": "Cornalvo",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Albarregas"
+ },
+ {
+  "id": "507",
+  "miteco_basin": "Tinto, Odiel y Piedras",
+  "miteco_name": "Corumbel Bajo",
+  "name": "Corumbel Bajo",
+  "basin": "Tinto, Odiel y Piedras",
+  "province": "Huelva",
+  "river": "Corumbel"
+ },
+ {
+  "id": "511",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Cubilar",
+  "name": "Cubilar",
+  "basin": "Guadiana",
+  "province": "Cáceres",
+  "river": "Cubilar"
+ },
+ {
+  "id": "521",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "García de Sola",
+  "name": "García de Sola",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Guadiana"
+ },
+ {
+  "id": "522",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Gargáligas",
+  "name": "Gargaligas",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Gargaligas"
+ },
+ {
+  "id": "526",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Gasset",
+  "name": "Gasset",
+  "basin": "Guadiana",
+  "province": "Ciudad Real",
+  "river": "Becea"
+ },
+ {
+  "id": "529",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Horno Tejero",
+  "name": "Horno Tejero",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Lácara"
+ },
+ {
+  "id": "535",
+  "miteco_basin": "Tinto, Odiel y Piedras",
+  "miteco_name": "Jarrama",
+  "name": "Jarrama",
+  "basin": "Tinto, Odiel y Piedras",
+  "province": "Huelva",
+  "river": "Jarrama"
+ },
+ {
+  "id": "537",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Llerena",
+  "name": "Llerena",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Arroyo Conejo"
+ },
+ {
+  "id": "538",
+  "miteco_basin": "Tinto, Odiel y Piedras",
+  "miteco_name": "Los Machos",
+  "name": "Los Machos",
+  "basin": "Tinto, Odiel y Piedras",
+  "province": "Huelva",
+  "river": "Piedras"
+ },
+ {
+  "id": "540",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "La Cabezuela",
+  "name": "La Cabezuela",
+  "basin": "Guadiana",
+  "province": "Ciudad Real",
+  "river": "Jabalón"
+ },
+ {
+  "id": "545",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Los Molinos",
+  "name": "Los Molinos",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Matachel"
+ },
+ {
+  "id": "548",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Montijo",
+  "name": "Montijo",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Guadiana"
+ },
+ {
+  "id": "552",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Nogales",
+  "name": "Nogales",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Nogales"
+ },
+ {
+  "id": "553",
+  "miteco_basin": "Tinto, Odiel y Piedras",
+  "miteco_name": "Odiel",
+  "name": "Odiel",
+  "basin": "Tinto, Odiel y Piedras",
+  "province": "Huelva",
+  "river": "Odiel"
+ },
+ {
+  "id": "555",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Orellana",
+  "name": "Orellana",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Guadiana"
+ },
+ {
+  "id": "559",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Peñarroya",
+  "name": "Peñarroya",
+  "basin": "Guadiana",
+  "province": "Ciudad Real",
+  "river": "Guadiana"
+ },
+ {
+  "id": "560",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Piedra Aguda",
+  "name": "Piedra Aguda",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Olivenza"
+ },
+ {
+  "id": "561",
+  "miteco_basin": "Tinto, Odiel y Piedras",
+  "miteco_name": "Piedras",
+  "name": "Piedras",
+  "basin": "Tinto, Odiel y Piedras",
+  "province": "Huelva",
+  "river": "Piedras"
+ },
+ {
+  "id": "563",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Proserpina",
+  "name": "Proserpina",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Pardillas"
+ },
+ {
+  "id": "565",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Pto. Vallehermoso",
+  "name": "Pto. de Vallehermoso",
+  "basin": "Guadiana",
+  "province": "Ciudad Real",
+  "river": "Azuer"
+ },
+ {
+  "id": "576",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Ruecas",
+  "name": "Ruecas",
+  "basin": "Guadiana",
+  "province": "Cáceres",
+  "river": "Ruecas"
+ },
+ {
+  "id": "578",
+  "miteco_basin": "Tinto, Odiel y Piedras",
+  "miteco_name": "Sancho",
+  "name": "El Sancho",
+  "basin": "Tinto, Odiel y Piedras",
+  "province": "Huelva",
+  "river": "Meca"
+ },
+ {
+  "id": "581",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "La Serena",
+  "name": "La Serena",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Zújar"
+ },
+ {
+  "id": "582",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Sierra Brava",
+  "name": "Sierra Brava",
+  "basin": "Guadiana",
+  "province": "Cáceres",
+  "river": "Pizarroso"
+ },
+ {
+  "id": "585",
+  "miteco_basin": "Tinto, Odiel y Piedras",
+  "miteco_name": "Olivargas",
+  "name": "Olivargas",
+  "basin": "Tinto, Odiel y Piedras",
+  "province": "Huelva",
+  "river": "Olivargas"
+ },
+ {
+  "id": "590",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Tentudia",
+  "name": "Tentudía",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Bodion"
+ },
+ {
+  "id": "592",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Torre de Abrahán",
+  "name": "Torre de Abraham",
+  "basin": "Guadiana",
+  "province": "Ciudad Real",
+  "river": "Bullaque"
+ },
+ {
+  "id": "603",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Valuengo",
+  "name": "Valuengo",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Ardila"
+ },
+ {
+  "id": "604",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Vega del Jabalón",
+  "name": "La Vega del Jabalón",
+  "basin": "Guadiana",
+  "province": "Ciudad Real",
+  "river": "Jabalón"
+ },
+ {
+  "id": "605",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "El Vicario",
+  "name": "El vicario",
+  "basin": "Guadiana",
+  "province": "Ciudad Real",
+  "river": "Guadiana"
+ },
+ {
+  "id": "606",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Villar del Rey",
+  "name": "Villar del Rey",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Zapatón"
+ },
+ {
+  "id": "611",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Zújar",
+  "name": "Zújar",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Zújar"
+ },
+ {
+  "id": "614",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Alarcón",
+  "name": "Alarcón",
+  "basin": "Júcar",
+  "province": "Cuenca",
+  "river": "Júcar"
+ },
+ {
+  "id": "616",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Algar",
+  "name": "Algar",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Palancia"
+ },
+ {
+  "id": "618",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Amadorio",
+  "name": "Amadorio",
+  "basin": "Júcar",
+  "province": "Alicante",
+  "river": "Amadorio"
+ },
+ {
+  "id": "619",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Arenós",
+  "name": "Arenos",
+  "basin": "Júcar",
+  "province": "Castellón",
+  "river": "Mijares"
+ },
+ {
+  "id": "620",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Arquillo de San Blas",
+  "name": "Arquillo de San Blas",
+  "basin": "Júcar",
+  "province": "Teruel",
+  "river": "Guadalaviar"
+ },
+ {
+  "id": "623",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Bellús",
+  "name": "Bellús",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Albaida"
+ },
+ {
+  "id": "624",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Benagéber",
+  "name": "Benagéber",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Turia"
+ },
+ {
+  "id": "625",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Beniarrés",
+  "name": "Beniarrés",
+  "basin": "Júcar",
+  "province": "Alicante",
+  "river": "Serpis"
+ },
+ {
+  "id": "628",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Buseo",
+  "name": "Buseo",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Reatillo o Lobo"
+ },
+ {
+  "id": "631",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Contreras",
+  "name": "Contreras",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Cabriel"
+ },
+ {
+  "id": "633",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Cortes II",
+  "name": "Cortes II",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Júcar"
+ },
+ {
+  "id": "637",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Escalona",
+  "name": "Escalona",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Escalona"
+ },
+ {
+  "id": "640",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Forata",
+  "name": "Forata",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Magro"
+ },
+ {
+  "id": "642",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Guadalest",
+  "name": "Guadalest",
+  "basin": "Júcar",
+  "province": "Alicante",
+  "river": "Guadalest"
+ },
+ {
+  "id": "644",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Loriguilla",
+  "name": "Loriguilla",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Turia"
+ },
+ {
+  "id": "645",
+  "miteco_basin": "Júcar",
+  "miteco_name": "María Cristina",
+  "name": "María Cristina",
+  "basin": "Júcar",
+  "province": "Castellón",
+  "river": "Rambla de la Viuda"
+ },
+ {
+  "id": "648",
+  "miteco_basin": "Júcar",
+  "miteco_name": "La Muela",
+  "name": "La Muela",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Júcar"
+ },
+ {
+  "id": "649",
+  "miteco_basin": "Júcar",
+  "miteco_name": "El Naranjero",
+  "name": "El Naranjero",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Júcar"
+ },
+ {
+  "id": "655",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Regajo",
+  "name": "El Regajo",
+  "basin": "Júcar",
+  "province": "Castellón",
+  "river": "Palancia"
+ },
+ {
+  "id": "661",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Sichar",
+  "name": "Sichar",
+  "basin": "Júcar",
+  "province": "Castellón",
+  "river": "Mijares"
+ },
+ {
+  "id": "663",
+  "miteco_basin": "Júcar",
+  "miteco_name": "La Toba",
+  "name": "La Toba",
+  "basin": "Júcar",
+  "province": "Cuenca",
+  "river": "Júcar"
+ },
+ {
+  "id": "667",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Tous - La Ribera",
+  "name": "Tous - la Ribera",
+  "basin": "Júcar",
+  "province": "Valencia",
+  "river": "Júcar"
+ },
+ {
+  "id": "668",
+  "miteco_basin": "Júcar",
+  "miteco_name": "Ulldecona",
+  "name": "Ulldecona",
+  "basin": "Júcar",
+  "province": "Castellón",
+  "river": "Cenia"
+ },
+ {
+  "id": "675",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Albarellos",
+  "name": "Albarellos",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Avia"
+ },
+ {
+  "id": "676",
+  "miteco_basin": "Cantábrico Occidental",
+  "miteco_name": "Alfilorios",
+  "name": "Alfilorios",
+  "basin": "Cantábrico Occidental",
+  "province": "Asturias",
+  "river": "Barrea"
+ },
+ {
+  "id": "677",
+  "miteco_basin": "Cantábrico Occidental",
+  "miteco_name": "Alsa - Mediajo",
+  "name": "Alsa-mediajo",
+  "basin": "Cantábrico Occidental",
+  "province": "Cantabria",
+  "river": "Torina"
+ },
+ {
+  "id": "679",
+  "miteco_basin": "Cantábrico Oriental",
+  "miteco_name": "Añarbe",
+  "name": "Añarbe",
+  "basin": "Cantábrico Oriental",
+  "province": "Navarra",
+  "river": "Añarbe"
+ },
+ {
+  "id": "681",
+  "miteco_basin": "Cantábrico Occidental",
+  "miteco_name": "Arbón",
+  "name": "Arbón",
+  "basin": "Cantábrico Occidental",
+  "province": "Asturias",
+  "river": "Navia"
+ },
+ {
+  "id": "687",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Bao",
+  "name": "Bao",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Bibey"
+ },
+ {
+  "id": "688",
+  "miteco_basin": "Cantábrico Occidental",
+  "miteco_name": "Barca, La",
+  "name": "La barca",
+  "basin": "Cantábrico Occidental",
+  "province": "Asturias",
+  "river": "Narcea"
+ },
+ {
+  "id": "689",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Bárcena",
+  "name": "Bárcena",
+  "basin": "Miño-Sil",
+  "province": "León",
+  "river": "Sil"
+ },
+ {
+  "id": "691",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Belesar",
+  "name": "Belesar",
+  "basin": "Miño-Sil",
+  "province": "Lugo",
+  "river": "Miño"
+ },
+ {
+  "id": "696",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Campañana, La",
+  "name": "La Campañana",
+  "basin": "Miño-Sil",
+  "province": "León",
+  "river": "Arroyo Balen"
+ },
+ {
+  "id": "701",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Castrelo",
+  "name": "Castrelo",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Miño"
+ },
+ {
+  "id": "703",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Cenza",
+  "name": "Cenza",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Cenza"
+ },
+ {
+  "id": "704",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Chandrexa",
+  "name": "Chandreja",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Navea"
+ },
+ {
+  "id": "705",
+  "miteco_basin": "Cantábrico Occidental",
+  "miteco_name": "Cohilla, La",
+  "name": "La Cohilla",
+  "basin": "Cantábrico Occidental",
+  "province": "Cantabria",
+  "river": "Nansa"
+ },
+ {
+  "id": "706",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Conchas, Las",
+  "name": "Las Conchas",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Limia"
+ },
+ {
+  "id": "708",
+  "miteco_basin": "Cantábrico Occidental",
+  "miteco_name": "Doiras",
+  "name": "Doiras",
+  "basin": "Cantábrico Occidental",
+  "province": "Asturias",
+  "river": "Navia"
+ },
+ {
+  "id": "711",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Edrada-Mao",
+  "name": "Edrada",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Edrada"
+ },
+ {
+  "id": "715",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Frieira",
+  "name": "Frieira",
+  "basin": "Miño-Sil",
+  "province": "Pontevedra",
+  "river": "Miño"
+ },
+ {
+  "id": "719",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Guístolas",
+  "name": "Güístolas",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Navea"
+ },
+ {
+  "id": "721",
+  "miteco_basin": "Cantábrico Oriental",
+  "miteco_name": "Ibiur",
+  "name": "Ibiur",
+  "basin": "Cantábrico Oriental",
+  "province": "Guipúzcoa",
+  "river": "Ibiur"
+ },
+ {
+  "id": "735",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Matalavilla",
+  "name": "Matalavilla",
+  "basin": "Miño-Sil",
+  "province": "León",
+  "river": "Valseco"
+ },
+ {
+  "id": "740",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Montefurado",
+  "name": "Montefurado",
+  "basin": "Miño-Sil",
+  "province": "Lugo",
+  "river": "Bibey"
+ },
+ {
+  "id": "745",
+  "miteco_basin": "Cantábrico Oriental",
+  "miteco_name": "Ordunte",
+  "name": "Ordunte",
+  "basin": "Cantábrico Oriental",
+  "province": "Burgos",
+  "river": "Ordunte"
+ },
+ {
+  "id": "747",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Peares, Os",
+  "name": "Los Peares",
+  "basin": "Miño-Sil",
+  "province": "Lugo",
+  "river": "Miño"
+ },
+ {
+  "id": "750",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Peñarrubia",
+  "name": "Peñarrubia",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Sil"
+ },
+ {
+  "id": "751",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Pías (San Agustín)",
+  "name": "Pías (San Agustín)",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Bibey"
+ },
+ {
+  "id": "752",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Portas, Las",
+  "name": "Las Portas",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Camba"
+ },
+ {
+  "id": "753",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Prada",
+  "name": "Prada",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Jares"
+ },
+ {
+  "id": "757",
+  "miteco_basin": "Cantábrico Occidental",
+  "miteco_name": "Rioseco",
+  "name": "Rioseco",
+  "basin": "Cantábrico Occidental",
+  "province": "Asturias",
+  "river": "Nalón"
+ },
+ {
+  "id": "758",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Rozas, Las",
+  "name": "Las Rozas",
+  "basin": "Miño-Sil",
+  "province": "León",
+  "river": "Sil"
+ },
+ {
+  "id": "759",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Salas",
+  "name": "Salas",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Salas"
+ },
+ {
+  "id": "761",
+  "miteco_basin": "Cantábrico Occidental",
+  "miteco_name": "Salime",
+  "name": "Salime",
+  "basin": "Cantábrico Occidental",
+  "province": "Asturias",
+  "river": "Navia"
+ },
+ {
+  "id": "763",
+  "miteco_basin": "Cantábrico Oriental",
+  "miteco_name": "San Antón",
+  "name": "San Antón",
+  "basin": "Cantábrico Oriental",
+  "province": "Navarra",
+  "river": "Endara"
+ },
+ {
+  "id": "764",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "San. Estevo",
+  "name": "San Esteban",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Sil"
+ },
+ {
+  "id": "765",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "San Martiño",
+  "name": "San Martín",
+  "basin": "Miño-Sil",
+  "province": "Lugo",
+  "river": "Sil"
+ },
+ {
+  "id": "767",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "San Pedro",
+  "name": "San Pedro",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Sil"
+ },
+ {
+  "id": "768",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "San Sebastián",
+  "name": "San Sebastián",
+  "basin": "Miño-Sil",
+  "province": "Zamora",
+  "river": "Bibey"
+ },
+ {
+  "id": "769",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Santa Eulalia",
+  "name": "Santa Eulalia",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Jares"
+ },
+ {
+  "id": "771",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Sequeiros",
+  "name": "Sequeiros",
+  "basin": "Miño-Sil",
+  "province": "Lugo",
+  "river": "Sil"
+ },
+ {
+  "id": "773",
+  "miteco_basin": "Cantábrico Occidental",
+  "miteco_name": "Tanes",
+  "name": "Tanes",
+  "basin": "Cantábrico Occidental",
+  "province": "Asturias",
+  "river": "Nalón"
+ },
+ {
+  "id": "783",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Velle",
+  "name": "Velle",
+  "basin": "Miño-Sil",
+  "province": "Orense",
+  "river": "Miño"
+ },
+ {
+  "id": "784",
+  "miteco_basin": "Miño - Sil",
+  "miteco_name": "Vilasouto",
+  "name": "Vilasouto",
+  "basin": "Miño-Sil",
+  "province": "Lugo",
+  "river": "Mao"
+ },
+ {
+  "id": "789",
+  "miteco_basin": "Segura",
+  "miteco_name": "Alfonso XIII",
+  "name": "Alfonso XIII",
+  "basin": "Segura",
+  "province": "Murcia",
+  "river": "Quipar"
+ },
+ {
+  "id": "790",
+  "miteco_basin": "Segura",
+  "miteco_name": "Anchuricas",
+  "name": "Anchuricas",
+  "basin": "Segura",
+  "province": "Jaén",
+  "river": "Segura"
+ },
+ {
+  "id": "791",
+  "miteco_basin": "Segura",
+  "miteco_name": "Argos",
+  "name": "Argos",
+  "basin": "Segura",
+  "province": "Murcia",
+  "river": "Argos"
+ },
+ {
+  "id": "792",
+  "miteco_basin": "Segura",
+  "miteco_name": "Camarillas",
+  "name": "Camarillas",
+  "basin": "Segura",
+  "province": "Albacete",
+  "river": "Mundo"
+ },
+ {
+  "id": "795",
+  "miteco_basin": "Segura",
+  "miteco_name": "Cenajo",
+  "name": "El Cenajo",
+  "basin": "Segura",
+  "province": "Albacete",
+  "river": "Segura"
+ },
+ {
+  "id": "796",
+  "miteco_basin": "Segura",
+  "miteco_name": "Cierva, La",
+  "name": "La Cierva",
+  "basin": "Segura",
+  "province": "Murcia",
+  "river": "Mula"
+ },
+ {
+  "id": "797",
+  "miteco_basin": "Segura",
+  "miteco_name": "Crevillente",
+  "name": "Crevillente",
+  "basin": "Segura",
+  "province": "Alicante",
+  "river": "Barranco del Bosch"
+ },
+ {
+  "id": "799",
+  "miteco_basin": "Segura",
+  "miteco_name": "Fuensanta",
+  "name": "Fuensanta",
+  "basin": "Segura",
+  "province": "Albacete",
+  "river": "Segura"
+ },
+ {
+  "id": "811",
+  "miteco_basin": "Segura",
+  "miteco_name": "La Pedrera",
+  "name": "La Pedrera",
+  "basin": "Segura",
+  "province": "Alicante",
+  "river": "Alcoriza"
+ },
+ {
+  "id": "816",
+  "miteco_basin": "Segura",
+  "miteco_name": "Puentes",
+  "name": "Puentes",
+  "basin": "Segura",
+  "province": "Murcia",
+  "river": "Guadalentín/Sangonera"
+ },
+ {
+  "id": "819",
+  "miteco_basin": "Segura",
+  "miteco_name": "Algeciras",
+  "name": "Algeciras",
+  "basin": "Segura",
+  "province": "Murcia",
+  "river": "Algeciras"
+ },
+ {
+  "id": "827",
+  "miteco_basin": "Segura",
+  "miteco_name": "Santomera",
+  "name": "Santomera",
+  "basin": "Segura",
+  "province": "Murcia",
+  "river": "Salada"
+ },
+ {
+  "id": "830",
+  "miteco_basin": "Segura",
+  "miteco_name": "Taibilla",
+  "name": "Taibilla",
+  "basin": "Segura",
+  "province": "Albacete",
+  "river": "Taibilla"
+ },
+ {
+  "id": "832",
+  "miteco_basin": "Segura",
+  "miteco_name": "Talave",
+  "name": "El Talave",
+  "basin": "Segura",
+  "province": "Albacete",
+  "river": "Mundo"
+ },
+ {
+  "id": "834",
+  "miteco_basin": "Segura",
+  "miteco_name": "Valdeinfierno",
+  "name": "Valdeinfierno",
+  "basin": "Segura",
+  "province": "Murcia",
+  "river": "Luchena"
+ },
+ {
+  "id": "840",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Benínar",
+  "name": "Benínar",
+  "basin": "Med. Andaluza",
+  "province": "Almería",
+  "river": "Grande - Adra"
+ },
+ {
+  "id": "842",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Béznar",
+  "name": "Béznar",
+  "basin": "Med. Andaluza",
+  "province": "Granada",
+  "river": "Ízbor"
+ },
+ {
+  "id": "843",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Casasola",
+  "name": "Casasola",
+  "basin": "Med. Andaluza",
+  "province": "Málaga",
+  "river": "Campanillas"
+ },
+ {
+  "id": "845",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Charco Redondo",
+  "name": "Charco Redondo",
+  "basin": "Med. Andaluza",
+  "province": "Cádiz",
+  "river": "Palmones"
+ },
+ {
+  "id": "847",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Concepción",
+  "name": "La Concepción",
+  "basin": "Med. Andaluza",
+  "province": "Málaga",
+  "river": "Verde"
+ },
+ {
+  "id": "848",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Conde Guadalhorce",
+  "name": "Conde Guadalhorce",
+  "basin": "Med. Andaluza",
+  "province": "Málaga",
+  "river": "Ardales"
+ },
+ {
+  "id": "850",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Cuevas de Almanzora",
+  "name": "Cuevas de Almanzora",
+  "basin": "Med. Andaluza",
+  "province": "Almería",
+  "river": "Almanzora"
+ },
+ {
+  "id": "856",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Guadalhorce-Guadalteba",
+  "name": "Guadalhorce-Guadalteba",
+  "basin": "Med. Andaluza",
+  "province": "Málaga",
+  "river": "Guadalhorce"
+ },
+ {
+  "id": "860",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Guadarranque",
+  "name": "Guadarranque",
+  "basin": "Med. Andaluza",
+  "province": "Cádiz",
+  "river": "Guadarranque"
+ },
+ {
+  "id": "863",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Limonero",
+  "name": "El Limonero",
+  "basin": "Med. Andaluza",
+  "province": "Málaga",
+  "river": "Guadalmedina"
+ },
+ {
+  "id": "871",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Rules",
+  "name": "Rules",
+  "basin": "Med. Andaluza",
+  "province": "Granada",
+  "river": "Guadalfeo"
+ },
+ {
+  "id": "883",
+  "miteco_basin": "Cuenca Mediterránea Andaluza",
+  "miteco_name": "Viñuela, La",
+  "name": "La Viñuela",
+  "basin": "Med. Andaluza",
+  "province": "Málaga",
+  "river": "Guaro"
+ },
+ {
+  "id": "887",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Alcorlo",
+  "name": "Alcorlo",
+  "basin": "Tajo",
+  "province": "Guadalajara",
+  "river": "Bornova"
+ },
+ {
+  "id": "893",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Almoguera",
+  "name": "Almoguera",
+  "basin": "Tajo",
+  "province": "Guadalajara",
+  "river": "Tajo"
+ },
+ {
+  "id": "907",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Atance, El",
+  "name": "El Atance",
+  "basin": "Tajo",
+  "province": "Guadalajara",
+  "river": "Salado"
+ },
+ {
+  "id": "908",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Atazar, El",
+  "name": "El Atazar",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Lozoya"
+ },
+ {
+  "id": "911",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Azután",
+  "name": "Azután",
+  "basin": "Tajo",
+  "province": "Toledo",
+  "river": "Tajo"
+ },
+ {
+  "id": "912",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Baños",
+  "name": "Baños",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Baños"
+ },
+ {
+  "id": "919",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Navamuño",
+  "name": "Navamuño",
+  "basin": "Tajo",
+  "province": "Salamanca",
+  "river": "Angostura"
+ },
+ {
+  "id": "920",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Beleña",
+  "name": "Beleña",
+  "basin": "Tajo",
+  "province": "Guadalajara",
+  "river": "Sorbe"
+ },
+ {
+  "id": "921",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Bolarque",
+  "name": "Bolarque",
+  "basin": "Tajo",
+  "province": "Guadalajara",
+  "river": "Tajo"
+ },
+ {
+  "id": "923",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Borbollon",
+  "name": "Borbollón",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Árrago"
+ },
+ {
+  "id": "931",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Buendía",
+  "name": "Buendía",
+  "basin": "Tajo",
+  "province": "Guadalajara",
+  "river": "Guadiela"
+ },
+ {
+  "id": "936",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Burguillo - Puente Nuevo",
+  "name": "El Burguillo",
+  "basin": "Tajo",
+  "province": "Ávila",
+  "river": "Alberche"
+ },
+ {
+  "id": "946",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Castrejón",
+  "name": "Castrejón",
+  "basin": "Tajo",
+  "province": "Toledo",
+  "river": "Tajo"
+ },
+ {
+  "id": "949",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Castro, El",
+  "name": "El Castro",
+  "basin": "Tajo",
+  "province": "Toledo",
+  "river": "Algodor"
+ },
+ {
+  "id": "950",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Cazalegas",
+  "name": "Cazalegas",
+  "basin": "Tajo",
+  "province": "Toledo",
+  "river": "Alberche"
+ },
+ {
+  "id": "952",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Cedillo",
+  "name": "Cedillo",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Tajo - Sever"
+ },
+ {
+  "id": "967",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Entrepeñas",
+  "name": "Entrepeñas",
+  "basin": "Tajo",
+  "province": "Guadalajara",
+  "river": "Tajo"
+ },
+ {
+  "id": "970",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Finisterre",
+  "name": "Finisterre",
+  "basin": "Tajo",
+  "province": "Toledo",
+  "river": "Algodor"
+ },
+ {
+  "id": "977",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Gabriel y Galán",
+  "name": "Gabriel y Galán",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Alagón"
+ },
+ {
+  "id": "987",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Cáceres - Guadiloba",
+  "name": "Cáceres - Guadiloba",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Guadiloba"
+ },
+ {
+  "id": "988",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Guajaraz",
+  "name": "Guajaraz",
+  "basin": "Tajo",
+  "province": "Toledo",
+  "river": "Guajaraz"
+ },
+ {
+  "id": "990",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Guijo de Granadilla",
+  "name": "Guijo de Granadilla",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Alagón"
+ },
+ {
+  "id": "999",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Jarosa, La",
+  "name": "La Jarosa",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Jarosa"
+ },
+ {
+  "id": "1001",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Jerte - Plasencia",
+  "name": "Jerte - Plasencia",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Jerte"
+ },
+ {
+  "id": "1003",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Alcántara",
+  "name": "Alcántara",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Tajo"
+ },
+ {
+  "id": "1013",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Santillana",
+  "name": "Santillana",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Manzanares"
+ },
+ {
+  "id": "1022",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Molino de Chincha",
+  "name": "Molino de Chincha",
+  "basin": "Tajo",
+  "province": "Cuenca",
+  "river": "Guadiela"
+ },
+ {
+  "id": "1026",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Navacerrada",
+  "name": "Navacerrada",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Navacerrada-Samburiel"
+ },
+ {
+  "id": "1028",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Navalcán",
+  "name": "Navalcan",
+  "basin": "Tajo",
+  "province": "Toledo",
+  "river": "Guadyerbas"
+ },
+ {
+  "id": "1043",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Pálmaces",
+  "name": "Pálmaces",
+  "basin": "Tajo",
+  "province": "Guadalajara",
+  "river": "Cañamares"
+ },
+ {
+  "id": "1045",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Pardo, El",
+  "name": "El Pardo",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Manzanares"
+ },
+ {
+  "id": "1046",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Vellón,El-(Pedrezuela)",
+  "name": "Pedrezuela",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Guadalix"
+ },
+ {
+  "id": "1054",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Picadas",
+  "name": "Picadas",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Alberche"
+ },
+ {
+  "id": "1057",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Pinilla",
+  "name": "Pinilla",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Lozoya"
+ },
+ {
+  "id": "1062",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Portaje",
+  "name": "Portaje",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Fresnedosa"
+ },
+ {
+  "id": "1064",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Portiña, La",
+  "name": "La Portiña",
+  "basin": "Tajo",
+  "province": "Toledo",
+  "river": "Portiña"
+ },
+ {
+  "id": "1067",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Puentes Viejas",
+  "name": "Puentes Viejas",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Lozoya"
+ },
+ {
+  "id": "1072",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Riosequillo",
+  "name": "Riosequillo",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Lozoya"
+ },
+ {
+  "id": "1080",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Rivera de Gata",
+  "name": "Rivera de Gata",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Ribera de Gata"
+ },
+ {
+  "id": "1085",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Rosarito",
+  "name": "Rosarito",
+  "basin": "Tajo",
+  "province": "Toledo",
+  "river": "Tiétar"
+ },
+ {
+  "id": "1088",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Salor",
+  "name": "Salor",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Salor"
+ },
+ {
+  "id": "1090",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Canelles",
+  "name": "Canelles",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Noguera Ribagorzana"
+ },
+ {
+  "id": "1102",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Rialb",
+  "name": "Rialb",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Segre"
+ },
+ {
+  "id": "1104",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Ribarroja",
+  "name": "Ribarroja",
+  "basin": "Ebro",
+  "province": "Tarragona",
+  "river": "Ebro"
+ },
+ {
+  "id": "1111",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Sallente",
+  "name": "Sallente",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Flamisell"
+ },
+ {
+  "id": "1112",
+  "miteco_basin": "Ebro",
+  "miteco_name": "San Bartolomé",
+  "name": "San Bartolomé",
+  "basin": "Ebro",
+  "province": "Zaragoza",
+  "river": "Arba de Lueste"
+ },
+ {
+  "id": "1114",
+  "miteco_basin": "Ebro",
+  "miteco_name": "San Lorenzo",
+  "name": "San Lorenzo Mongay",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Segre"
+ },
+ {
+  "id": "1117",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Santa Ana",
+  "name": "Santa Ana",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Noguera Ribagorzana"
+ },
+ {
+  "id": "1118",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Santa María de Belsué",
+  "name": "Santa María Belsué",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Flumen"
+ },
+ {
+  "id": "1121",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Santolea",
+  "name": "Santolea",
+  "basin": "Ebro",
+  "province": "Teruel",
+  "river": "Guadalope"
+ },
+ {
+  "id": "1125",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Sobrón",
+  "name": "Sobrón",
+  "basin": "Ebro",
+  "province": "Burgos",
+  "river": "Ebro"
+ },
+ {
+  "id": "1127",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Sotonera",
+  "name": "La Sotonera",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Sotón"
+ },
+ {
+  "id": "1131",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Tremp ó Talárn",
+  "name": "Tremp o Talarn",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Noguera Pallaresa"
+ },
+ {
+  "id": "1132",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Terradets",
+  "name": "Terradets",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Noguera Pallaresa"
+ },
+ {
+  "id": "1134",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Torcas, Las",
+  "name": "Las Torcas",
+  "basin": "Ebro",
+  "province": "Zaragoza",
+  "river": "Huerva"
+ },
+ {
+  "id": "1146",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Tranquera, La",
+  "name": "La Tranquera",
+  "basin": "Ebro",
+  "province": "Zaragoza",
+  "river": "Piedra"
+ },
+ {
+  "id": "1149",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Ullivarri",
+  "name": "Ullívarri",
+  "basin": "Ebro",
+  "province": "Álava",
+  "river": "Zadorra"
+ },
+ {
+  "id": "1150",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Urdalur",
+  "name": "Urdalur",
+  "basin": "Ebro",
+  "province": "Navarra",
+  "river": "Alzania"
+ },
+ {
+  "id": "1151",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Urdiceto",
+  "name": "Urdiceto",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Barranco de Urdiceto"
+ },
+ {
+  "id": "1153",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Urrunaga",
+  "name": "Urrunaga",
+  "basin": "Ebro",
+  "province": "Álava",
+  "river": "Santa Engracia"
+ },
+ {
+  "id": "1159",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Vadiello",
+  "name": "Vadiello",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Guatizalema"
+ },
+ {
+  "id": "1160",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Val, El",
+  "name": "El Val",
+  "basin": "Ebro",
+  "province": "Zaragoza",
+  "river": "Val"
+ },
+ {
+  "id": "1170",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Yesa",
+  "name": "Yesa",
+  "basin": "Ebro",
+  "province": "Navarra",
+  "river": "Aragón"
+ },
+ {
+  "id": "1172",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Francisco Abellán",
+  "name": "Francisco Abellán",
+  "basin": "Guadalquivir",
+  "province": "Granada",
+  "river": "Fardes"
+ },
+ {
+  "id": "1178",
+  "miteco_basin": "Tajo",
+  "miteco_name": "San Juan",
+  "name": "San Juan",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Alberche"
+ },
+ {
+  "id": "1186",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Tajera, La",
+  "name": "La Tajera",
+  "basin": "Tajo",
+  "province": "Guadalajara",
+  "river": "Tajuña"
+ },
+ {
+  "id": "1190",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Torcón",
+  "name": "El Torcón",
+  "basin": "Tajo",
+  "province": "Toledo",
+  "river": "Torcón"
+ },
+ {
+  "id": "1194",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Torrejón (Tajo - Tietar)",
+  "name": "Torrejón (Tajo - Tiétar)",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Tajo"
+ },
+ {
+  "id": "1203",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Vado, El",
+  "name": "El Vado",
+  "basin": "Tajo",
+  "province": "Guadalajara",
+  "river": "Jarama"
+ },
+ {
+  "id": "1207",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Valdecañas",
+  "name": "Valdecañas",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Tajo"
+ },
+ {
+  "id": "1209",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Valdeobispo",
+  "name": "Valdeobispo",
+  "basin": "Tajo",
+  "province": "Cáceres",
+  "river": "Alagón"
+ },
+ {
+  "id": "1212",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Valmayor",
+  "name": "Valmayor",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Aulencia"
+ },
+ {
+  "id": "1219",
+  "miteco_basin": "Tajo",
+  "miteco_name": "Villar, El",
+  "name": "El Villar",
+  "basin": "Tajo",
+  "province": "Madrid",
+  "river": "Lozoya"
+ },
+ {
+  "id": "1223",
+  "miteco_basin": "Cuencas Internas de Cataluña",
+  "miteco_name": "Boadella",
+  "name": "Boadella",
+  "basin": "Cataluña Interna",
+  "province": "Girona",
+  "river": "Muga"
+ },
+ {
+  "id": "1226",
+  "miteco_basin": "Cuencas Internas de Cataluña",
+  "miteco_name": "La Baells",
+  "name": "La Baells",
+  "basin": "Cataluña Interna",
+  "province": "Barcelona",
+  "river": "Llobregat"
+ },
+ {
+  "id": "1227",
+  "miteco_basin": "Cuencas Internas de Cataluña",
+  "miteco_name": "La Llosa del Cavall",
+  "name": "La Llosa del Cavall",
+  "basin": "Cataluña Interna",
+  "province": "Lleida",
+  "river": "Cardener"
+ },
+ {
+  "id": "1228",
+  "miteco_basin": "Cuencas Internas de Cataluña",
+  "miteco_name": "Riudecanyes",
+  "name": "Riudecanyes",
+  "basin": "Cataluña Interna",
+  "province": "Tarragona",
+  "river": "Riudecanyes"
+ },
+ {
+  "id": "1229",
+  "miteco_basin": "Cuencas Internas de Cataluña",
+  "miteco_name": "Sant Pons",
+  "name": "Sant Pons",
+  "basin": "Cataluña Interna",
+  "province": "Lleida",
+  "river": "Cardener"
+ },
+ {
+  "id": "1230",
+  "miteco_basin": "Cuencas Internas de Cataluña",
+  "miteco_name": "Sau",
+  "name": "Sau",
+  "basin": "Cataluña Interna",
+  "province": "Barcelona",
+  "river": "Ter"
+ },
+ {
+  "id": "1231",
+  "miteco_basin": "Cuencas Internas de Cataluña",
+  "miteco_name": "Susqueda",
+  "name": "Susqueda",
+  "basin": "Cataluña Interna",
+  "province": "Girona",
+  "river": "Ter"
+ },
+ {
+  "id": "1232",
+  "miteco_basin": "Cuencas Internas del País Vasco",
+  "miteco_name": "Ibai-Eder",
+  "name": "Ibai-Eder",
+  "basin": "País Vasco Interna",
+  "province": "Guipúzcoa",
+  "river": "Ibai-Eder"
+ },
+ {
+  "id": "1233",
+  "miteco_basin": "Cuencas Internas del País Vasco",
+  "miteco_name": "Urkulu",
+  "name": "Urkulu",
+  "basin": "País Vasco Interna",
+  "province": "Guipúzcoa",
+  "river": "Urkulu"
+ },
+ {
+  "id": "1234",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Barrie de la Maza",
+  "name": "Barrié de la Maza",
+  "basin": "Galicia Costa",
+  "province": "La Coruña",
+  "river": "Tambre"
+ },
+ {
+  "id": "1235",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Cecebre",
+  "name": "Cecebre",
+  "basin": "Galicia Costa",
+  "province": "La Coruña",
+  "river": "Mero"
+ },
+ {
+  "id": "1236",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Eiras",
+  "name": "Eiras",
+  "basin": "Galicia Costa",
+  "province": "Pontevedra",
+  "river": "Oitavén"
+ },
+ {
+  "id": "1237",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Eume",
+  "name": "Eume",
+  "basin": "Galicia Costa",
+  "province": "La Coruña",
+  "river": "Eume"
+ },
+ {
+  "id": "1238",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Fervenza",
+  "name": "Fervenza",
+  "basin": "Galicia Costa",
+  "province": "La Coruña",
+  "river": "Xallas"
+ },
+ {
+  "id": "1239",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Forcadas, As",
+  "name": "Forcadas",
+  "basin": "Galicia Costa",
+  "province": "La Coruña",
+  "river": "Forcadas"
+ },
+ {
+  "id": "1240",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Portodemouros",
+  "name": "Portodemouros",
+  "basin": "Galicia Costa",
+  "province": "Pontevedra",
+  "river": "Ulla"
+ },
+ {
+  "id": "1241",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Ribeira, A",
+  "name": "La Ribeira",
+  "basin": "Galicia Costa",
+  "province": "La Coruña",
+  "river": "Eume"
+ },
+ {
+  "id": "1242",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Riocobo",
+  "name": "Riocobo",
+  "basin": "Galicia Costa",
+  "province": "Lugo",
+  "river": "Cobo"
+ },
+ {
+  "id": "1243",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Sta Uxia",
+  "name": "Santa Eugenia",
+  "basin": "Galicia Costa",
+  "province": "La Coruña",
+  "river": "Jallas"
+ },
+ {
+  "id": "1244",
+  "miteco_basin": "Galicia Costa",
+  "miteco_name": "Villagudín",
+  "name": "Villagudín",
+  "basin": "Galicia Costa",
+  "province": "La Coruña",
+  "river": "Veduino"
+ },
+ {
+  "id": "1245",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Sistema Aguas Limpias",
+  "name": "Sistema Aguas Limpias",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Aguas Limpias"
+ },
+ {
+  "id": "1246",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Sistema Alto Caldarés",
+  "name": "Sistema Alto Caldarés",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Caldares"
+ },
+ {
+  "id": "1247",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Sistema Capdella",
+  "name": "Sistema Capdella",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Flamisell"
+ },
+ {
+  "id": "1248",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Sistema Lagos Espot",
+  "name": "Sistema Lagos Espot",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Espot"
+ },
+ {
+  "id": "1249",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Sistema Valle de Arán",
+  "name": "Valle de Arán",
+  "basin": "Ebro",
+  "province": "Lleida",
+  "river": "Valarties"
+ },
+ {
+  "id": "1393",
+  "miteco_basin": "Guadalquivir",
+  "miteco_name": "Siles",
+  "name": "Siles",
+  "basin": "Guadalquivir",
+  "province": "Jaén",
+  "river": "Guadalimar"
+ },
+ {
+  "id": "1395",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Las Fitas",
+  "name": "Las Fitas",
+  "basin": "Ebro",
+  "province": "Huesca",
+  "river": "Barranco Carnerario"
+ },
+ {
+  "id": "1396",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Puente de Santolea",
+  "name": "Puente de Santolea",
+  "basin": "Ebro",
+  "province": "Teruel",
+  "river": "Guadalope"
+ },
+ {
+  "id": "1397",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Lechago",
+  "name": "Lechago",
+  "basin": "Ebro"
+ },
+ {
+  "id": "1398",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Nagore",
+  "name": "Nagore",
+  "basin": "Ebro",
+  "province": "Navarra",
+  "river": "Urrobi"
+ },
+ {
+  "id": "1399",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Parras (Las)",
+  "name": "Las Parras",
+  "basin": "Ebro",
+  "province": "Teruel"
+ },
+ {
+  "id": "1400",
+  "miteco_basin": "Ebro",
+  "miteco_name": "San Salvador",
+  "name": "San Salvador",
+  "basin": "Ebro",
+  "province": "Huesca"
+ },
+ {
+  "id": "1401",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Terroba",
+  "name": "Terroba",
+  "basin": "Ebro",
+  "province": "La Rioja",
+  "river": "Leza"
+ },
+ {
+  "id": "1402",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Valdepatao",
+  "name": "Valdepatao",
+  "basin": "Ebro",
+  "province": "Huesca"
+ },
+ {
+  "id": "1403",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Alcollarín",
+  "name": "Alcollarin",
+  "basin": "Guadiana",
+  "province": "Cáceres",
+  "river": "Alcollarin"
+ },
+ {
+  "id": "1404",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Búrdalo",
+  "name": "Burdalo",
+  "basin": "Guadiana",
+  "province": "Cáceres",
+  "river": "Burdalo"
+ },
+ {
+  "id": "1405",
+  "miteco_basin": "Guadiana",
+  "miteco_name": "Villalba de los Barros",
+  "name": "Villalba de los Barros",
+  "basin": "Guadiana",
+  "province": "Badajoz",
+  "river": "Guadajira"
+ },
+ {
+  "id": "1406",
+  "miteco_basin": "Ebro",
+  "miteco_name": "Cañón de Santolea",
+  "name": "Cañón de Santolea",
+  "basin": "Ebro",
+  "province": "Teruel",
+  "river": "Guadalope"
+ }
+]

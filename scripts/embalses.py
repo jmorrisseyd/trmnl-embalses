@@ -1,329 +1,187 @@
 #!/usr/bin/env python3
-"""Scrape embalses.net and build the JSON payload a TRMNL plugin polls.
+"""Build the JSON payload a TRMNL plugin polls from MITECO's reservoir database.
 
 Two subcommands:
 
     search <term>   look a reservoir up by name and print its id
-    build           fetch the reservoirs listed in config.json -> docs/trmnl.json
+    build           download the database -> docs/trmnl.json
 
-Standard library only, so the GitHub Action needs no pip install.
+The source is the weekly Boletín Hidrológico of the Ministerio para la
+Transición Ecológica (MITECO), which publishes every reservoir it reports on,
+every week since 1988, as one Microsoft Access file:
 
-The pages are plain server-rendered HTML. Every figure on a reservoir page
-lives in the same little structure, which is also what the national summary on
-the home page uses:
+    BD-Embalses.zip -> BD-Embalses.mdb -> table "T_Datos Embalses 1988-2026"
+    AMBITO_NOMBRE, EMBALSE_NOMBRE, FECHA, AGUA_TOTAL, AGUA_ACTUAL, ELECTRICO_FLAG
 
-    <div class="FilaSeccion">
-        <div class="Campo">Capacidad:</div>
-        <div class="Resultado">437</div>
-        <div class="Unidad">hm<sup>3</sup></div>
-        <div class="Resultado">&nbsp;</div>
-    </div>
+AGUA_TOTAL is the capacity and AGUA_ACTUAL the water stored, both in hm3. The
+history is what gives "same week last year" and the ten-year average.
 
-so one row parser covers both.
+Reading the .mdb needs mdbtools (`apt-get install mdbtools`, `brew install
+mdbtools`); everything else is the standard library.
+
+The ids are the ones embalses.net used, where this project scraped its figures
+until that site began refusing automated requests in December 2026. Keeping them
+means nobody has to change the ids in their plugin settings. data/reservoirs.json
+maps each MITECO (basin, name) to its id, display name, province and river; a
+reservoir MITECO adds later gets a new id there automatically.
 """
 
 import argparse
-import html
+import csv
+import io
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+import zipfile
+from datetime import date, datetime, timedelta, timezone
 
-BASE = "https://www.embalses.net"
+SOURCE_PAGE = ("https://www.miteco.gob.es/es/agua/temas/"
+               "evaluacion-de-los-recursos-hidricos/boletin-hidrologico.html")
+DATABASE_URL = ("https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/"
+                "evaluacion-de-los-recursos-hidricos/boletin-hidrologico/"
+                "Historico-de-embalses/BD-Embalses.zip")
 USER_AGENT = (
-    "trmnl-embalses/1.0 (+https://github.com/jmorrisseyd/trmnl-embalses) "
+    "trmnl-embalses/2.0 (+https://github.com/jmorrisseyd/trmnl-embalses) "
     "python-urllib"
 )
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE_DIR = os.path.join(ROOT, ".cache")
+
+# MITECO names the basins in full; the screens have always used these.
+SHORT_BASIN = {
+    "Miño - Sil": "Miño-Sil",
+    "Cuenca Mediterránea Andaluza": "Med. Andaluza",
+    "Cuencas Internas de Cataluña": "Cataluña Interna",
+    "Cuencas Internas del País Vasco": "País Vasco Interna",
+}
+# New ids, for reservoirs MITECO starts reporting, start here: well clear of
+# the embalses.net range, so they can never collide with an id someone has set.
+FIRST_NEW_ID = 5000
 
 
 # --------------------------------------------------------------------------
-# fetching
+# fetching and reading the database
 # --------------------------------------------------------------------------
 
-def fetch(url, cache_seconds=0, retries=3):
-    """GET a page, optionally serving it from .cache/ during development."""
-    cache_path = None
-    if cache_seconds > 0:
-        os.makedirs(CACHE_DIR, exist_ok=True)
-        cache_path = os.path.join(CACHE_DIR, re.sub(r"[^a-zA-Z0-9]+", "_", url) + ".html")
-        if os.path.exists(cache_path) and time.time() - os.path.getmtime(cache_path) < cache_seconds:
-            with open(cache_path, encoding="utf-8") as fh:
-                return fh.read()
-
-    last_error = None
+def download(url, retries=3):
+    """GET a URL into memory, retrying transient failures."""
     for attempt in range(retries):
         try:
-            request = urllib.request.Request(url, headers={
-                "User-Agent": USER_AGENT,
-                "Accept-Language": "es-ES,es;q=0.9",
-            })
-            with urllib.request.urlopen(request, timeout=30) as response:
-                body = response.read().decode("utf-8", errors="replace")
-            break
+            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(request, timeout=120) as response:
+                return response.read()
         except (urllib.error.URLError, TimeoutError, OSError) as error:
-            last_error = error
             if attempt == retries - 1:
                 raise RuntimeError(f"could not fetch {url}: {error}") from error
-            time.sleep(2 * (attempt + 1))
-    else:  # pragma: no cover - the loop always breaks or raises
-        raise RuntimeError(f"could not fetch {url}: {last_error}")
-
-    if cache_path:
-        with open(cache_path, "w", encoding="utf-8") as fh:
-            fh.write(body)
-    return body
-
-
-# --------------------------------------------------------------------------
-# HTML helpers
-# --------------------------------------------------------------------------
-
-TAG_RE = re.compile(r"<[^>]+>")
-
-
-def text_of(fragment):
-    """Strip tags and entities from an HTML fragment, collapsing whitespace."""
-    text = TAG_RE.sub(" ", fragment)
-    text = html.unescape(text).replace("\xa0", " ")
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def fold(text):
-    """Lowercase and strip accents, for comparing labels and search terms."""
-    stripped = unicodedata.normalize("NFD", text)
-    stripped = "".join(c for c in stripped if unicodedata.category(c) != "Mn")
-    return stripped.lower()
+            time.sleep(5 * (attempt + 1))
+    raise AssertionError("unreachable")
 
 
 def to_number(text):
-    """'35.073' -> 35073.0, '62,58' -> 62.58, '' -> None (Spanish notation)."""
-    cleaned = text.replace(".", "").replace(",", ".").replace("+", "").strip()
-    if not re.fullmatch(r"-?\d+(\.\d+)?", cleaned or ""):
-        return None
-    return float(cleaned)
+    """'1.234,50' -> 1234.5 (MITECO writes Spanish decimals)."""
+    text = (text or "").strip().replace(".", "").replace(",", ".")
+    return float(text) if text else None
 
 
-# A block opens as class="SeccionCentral" possibly followed by more classes, on
-# a div or a section; its heading may be a div or an h1-h6. Matching the class
-# as a prefix — but not through the underscore of SeccionCentral_Caja — keeps
-# this working across the site's redesigns.
-SECTION_SPLIT_RE = re.compile(r'class="SeccionCentral[\s"]')
-SECTION_TITLE_RE = re.compile(
-    r'class="SeccionCentral_TituloTexto"[^>]*>(.*?)</(?:div|h[1-6])>', re.S)
+def export_rows(mdb_path):
+    """Run mdb-export over the data table and return its rows as dicts."""
+    if not shutil.which("mdb-export"):
+        raise RuntimeError("mdb-export not found: install mdbtools "
+                           "(apt-get install mdbtools / brew install mdbtools)")
+    tables = subprocess.run(["mdb-tables", "-1", mdb_path], check=True,
+                            capture_output=True, text=True).stdout.splitlines()
+    # The table is renamed every year ("... 1988-2026"), so find it by prefix.
+    table = next((t for t in tables if t.startswith("T_Datos")), None)
+    if not table:
+        raise RuntimeError(f"no T_Datos table in the database; found {tables}")
+    output = subprocess.run(["mdb-export", "-T", "%Y-%m-%d", mdb_path, table],
+                            check=True, capture_output=True).stdout
+    return list(csv.DictReader(io.StringIO(output.decode("utf-8", errors="replace"))))
 
 
-def sections(page):
-    """Split a page into its SeccionCentral blocks, by title."""
-    found = {}
-    for chunk in SECTION_SPLIT_RE.split(page)[1:]:
-        match = SECTION_TITLE_RE.search(chunk)
-        title = text_of(match.group(1)) if match else ""
-        found.setdefault(fold(title), chunk)
-    return found
+def load_series(source=None):
+    """Return {(basin, name): {date: (capacity, volume)}} for every reservoir.
 
+    `source` may be a local .zip or .mdb, to work without downloading.
+    """
+    with tempfile.TemporaryDirectory() as workdir:
+        if source and source.endswith(".mdb"):
+            mdb_path = source
+        else:
+            if source:
+                with open(source, "rb") as fh:
+                    blob = fh.read()
+            else:
+                print(f"Downloading {DATABASE_URL}", file=sys.stderr)
+                blob = download(DATABASE_URL)
+            with zipfile.ZipFile(io.BytesIO(blob)) as archive:
+                names = [n for n in archive.namelist() if n.lower().endswith(".mdb")]
+                if not names:
+                    raise RuntimeError(f"no .mdb in the archive: {archive.namelist()}")
+                mdb_path = archive.extract(names[0], workdir)
+        rows = export_rows(mdb_path)
 
-ROW_SPLIT_RE = re.compile(r'class="FilaSeccion[\s"]')
-ROW_LABEL_RE = re.compile(r'class="Campo(?:Inf)?(?:\s[^"]*)?">(.*?)</div>', re.S)
-ROW_VALUE_RE = re.compile(r'class="Resultado(?:Inf)?(?:\s[^"]*)?">(.*?)</div>', re.S)
-
-
-def stat_rows(section):
-    """Yield (label, [values]) for each FilaSeccion row of a section."""
-    # Rows carry extra classes now (FilaSeccion dato-principal), and the value
-    # divs sit inside wrappers, which does not matter: they are still found in
-    # order within the row.
-    for chunk in ROW_SPLIT_RE.split(section)[1:]:
-        label_match = ROW_LABEL_RE.search(chunk)
-        if not label_match:
+    series = {}
+    for row in rows:
+        try:
+            when = date.fromisoformat(row["FECHA"][:10])
+        except (KeyError, ValueError):
             continue
-        label = text_of(label_match.group(1)).rstrip(":")
-        values = [text_of(value) for value in ROW_VALUE_RE.findall(chunk)]
-        yield label, values
+        capacity = to_number(row.get("AGUA_TOTAL"))
+        volume = to_number(row.get("AGUA_ACTUAL"))
+        if capacity is None or volume is None:
+            continue
+        key = (row["AMBITO_NOMBRE"].strip(), row["EMBALSE_NOMBRE"].strip())
+        series.setdefault(key, {})[when] = (capacity, volume)
+    if not series:
+        raise RuntimeError("the database export held no usable rows")
+    return series
 
 
 # --------------------------------------------------------------------------
-# parsing a stat block (a reservoir, or the national summary)
+# figures
 # --------------------------------------------------------------------------
 
-def parse_stats(section):
-    """Pull the water figures out of a 'Agua embalsada' style section."""
-    stats = {}
-    for label, values in stat_rows(section):
-        key = fold(label)
-        first = to_number(values[0]) if values else None
-        second = to_number(values[1]) if len(values) > 1 else None
-
-        if key.startswith("agua embalsada"):
-            stats["volume_hm3"] = first
-            stats["percent"] = second
-            date_match = re.search(r"\((\d{2})-(\d{2})-(\d{4})\)", label)
-            if date_match:
-                day, month, year = date_match.groups()
-                stats["as_of"] = f"{year}-{month}-{day}"
-                stats["as_of_label"] = f"{day}/{month}/{year}"
-        elif key.startswith("variacion semana"):
-            stats["change_hm3"] = first
-            stats["change_percent"] = second
-        elif key == "capacidad":
-            # Exact: the site also publishes "Capacidad sin ocupar", which a
-            # prefix match would let overwrite this.
-            stats["capacity_hm3"] = first
-        elif key.startswith("misma semana (med"):
-            stats["avg10_hm3"] = first
-            stats["avg10_percent"] = second
-        elif key.startswith("misma semana"):
-            stats["last_year_hm3"] = first
-            stats["last_year_percent"] = second
-            year_match = re.search(r"\((\d{4})\)", label)
-            if year_match:
-                stats["last_year_label"] = year_match.group(1)
-    return stats
-
-
-INFO_KEYS = {
-    "cuenca": "basin",
-    "provincia": "province",
-    "rio": "river",
-    "municipio presa": "municipality",
-    "tipo de presa": "dam_type",
-}
-
-
-def parse_info(page):
-    """Read the 'Datos del Embalse' box: basin, province, river, municipality."""
-    section = sections(page).get("datos del embalse")
-    if not section:
-        return {}
-    info = {}
-    for label, values in stat_rows(section):
-        key = INFO_KEYS.get(fold(label).rstrip(":"))
-        if key and values and values[0]:
-            info[key] = values[0]
-    return info
-
-
-def parse_reservoir(page, reservoir_id, url):
-    """Turn a /pantano-<id>-<slug>.html page into a dict of figures."""
-    blocks = sections(page)
-    candidates = [(t, c) for t, c in blocks.items() if t.startswith("embalse:")]
-    # A reservoir with live gauges carries an extra "Embalse: X (Tiempo Real)"
-    # block ahead of the weekly one, and that block holds different rows. The
-    # weekly figures are what the rest of the site reports, so prefer them.
-    if not candidates:
-        raise RuntimeError(f"no reservoir block found on {url}")
-
-    # A reservoir with live gauges carries extra blocks — "(Tiempo Real)",
-    # "(Caudal desembalsado)" — ahead of the weekly one, and those hold
-    # different rows. Rather than guess from the heading, which some reservoirs
-    # genuinely have brackets in ("Porma (Juan Benet)"), take the first block
-    # that actually carries the weekly figures.
-    title, section, stats = candidates[0][0], candidates[0][1], {}
-    for candidate_title, chunk in candidates:
-        parsed = parse_stats(chunk)
-        if parsed.get("volume_hm3") is not None and parsed.get("capacity_hm3") is not None:
-            title, section, stats = candidate_title, chunk, parsed
+def percent_near(points, target, tolerance=4):
+    """% full at the reading closest to `target`, within a few days."""
+    best = None
+    for offset in range(tolerance + 1):
+        for when in (target - timedelta(days=offset), target + timedelta(days=offset)):
+            if when in points:
+                best = points[when]
+                break
+        if best:
             break
-
-    name = title.split(":", 1)[1].strip()
-    match = SECTION_TITLE_RE.search(section)
-    if match:
-        name = text_of(match.group(1)).split(":", 1)[1].strip()
-
-    record = {"id": reservoir_id, "name": name, "url": url}
-    record.update(stats or parse_stats(section))
-    record.update(parse_info(page))
-    if record.get("volume_hm3") is None:
-        raise RuntimeError(f"no water figures found on {url}")
-    return record
+    if not best or not best[0]:
+        return None
+    capacity, volume = best
+    return 100.0 * volume / capacity
 
 
-def describe(page):
-    """Summarise a response, for when it is not the page we expected."""
-    if page is None:
-        return "nothing"
-    title = re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I)
-    return (f"{len(page)} bytes, title {text_of(title.group(1))!r}" if title
-            else f"{len(page)} bytes, no <title>: {text_of(page[:200])!r}")
+def same_week(when, years_back):
+    """The same calendar day `years_back` years earlier (29 Feb -> 28 Feb)."""
+    try:
+        return when.replace(year=when.year - years_back)
+    except ValueError:
+        return when.replace(year=when.year - years_back, day=28)
 
 
-def parse_national(page):
-    """Read the Spain-wide totals off the home page."""
-    section = sections(page).get("agua embalsada en espana")
-    if not section:
-        raise RuntimeError("no national block found on the home page")
-    national = {"name": "España", "url": BASE}
-    national.update(parse_stats(section))
-    return national
+def history(points, when):
+    """Last year's and the ten-year average % full for the week of `when`."""
+    last_year = percent_near(points, same_week(when, 1))
+    past = [percent_near(points, same_week(when, k)) for k in range(1, 11)]
+    past = [p for p in past if p is not None]
+    # Only call it a ten-year average when most of the ten years are there.
+    average = sum(past) / len(past) if len(past) >= 7 else None
+    return last_year, average
 
-
-# --------------------------------------------------------------------------
-# the reservoir index (used by `search`)
-# --------------------------------------------------------------------------
-
-# The site links its basin pages relatively now and absolutely before, so take
-# either and make it absolute.
-BASIN_LINK_RE = re.compile(
-    r'href="(?:https://www\.embalses\.net)?(/cuenca-\d+-[a-z0-9-]+\.html)"')
-RESERVOIR_LINK_RE = re.compile(
-    r'<tr class="ResultadoCampo">(.*?)</tr>', re.S)
-PANTANO_RE = re.compile(r'href="[^"]*?/pantano-(\d+)-([a-z0-9-]+)\.html"[^>]*>(.*?)</a>', re.S)
-
-
-def build_index(cache_seconds=21600):
-    """List every reservoir by walking the 16 basin pages (not 400 detail pages)."""
-    home = fetch(BASE + "/", cache_seconds=cache_seconds)
-    basins = sorted({BASE + path for path in BASIN_LINK_RE.findall(home)})
-    if not basins:
-        raise RuntimeError(
-            "no basin pages linked from the home page — the site's markup has "
-            "probably changed again; check BASIN_LINK_RE")
-    index = []
-    seen = set()
-    for basin_url in basins:
-        page = fetch(basin_url, cache_seconds=cache_seconds)
-        basin_name = ""
-        title = re.search(
-            r'class="SeccionCentral_TituloTexto"[^>]*>\s*Cuenca (.*?)\(', page, re.S)
-        if title:
-            basin_name = text_of(title.group(1))
-        for row in RESERVOIR_LINK_RE.findall(page):
-            link = PANTANO_RE.search(row)
-            if not link:
-                continue
-            reservoir_id = int(link.group(1))
-            if reservoir_id in seen:
-                continue
-            seen.add(reservoir_id)
-            cells = [text_of(cell) for cell in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-            numbers = [to_number(cell) for cell in cells[1:4]] + [None, None, None]
-            index.append({
-                "id": reservoir_id,
-                "slug": link.group(2),
-                "name": text_of(link.group(3)).replace("[+]", "").strip(),
-                "basin": basin_name,
-                "capacity_hm3": numbers[0],
-                "volume_hm3": numbers[1],
-                "change_hm3": numbers[2],
-            })
-        time.sleep(0.5)
-    index.sort(key=lambda entry: fold(entry["name"]))
-    return index
-
-
-def reservoir_url(reservoir_id, slug):
-    return f"{BASE}/pantano-{reservoir_id}-{slug}.html"
-
-
-# --------------------------------------------------------------------------
-# formatting for the display
-# --------------------------------------------------------------------------
 
 def format_number(value, decimals=0, locale="es", signed=False):
     """Render a number the Spanish way (1.234,5) or the English way (1,234.5)."""
@@ -339,83 +197,6 @@ def format_number(value, decimals=0, locale="es", signed=False):
     return text
 
 
-def decorate(record, locale="es"):
-    """Add the pre-formatted strings and derived figures the templates use."""
-    percent = record.get("percent")
-    if percent is None and record.get("capacity_hm3"):
-        percent = 100.0 * record["volume_hm3"] / record["capacity_hm3"]
-        record["percent"] = round(percent, 2)
-
-    change = record.get("change_hm3")
-    record["trend"] = "flat" if not change else ("up" if change > 0 else "down")
-    record["trend_glyph"] = {"up": "▲", "down": "▼", "flat": "▬"}[record["trend"]]
-
-    avg10 = record.get("avg10_percent")
-    if percent is not None and avg10 is not None:
-        record["vs_avg10_points"] = round(percent - avg10, 1)
-        record["vs_avg10_text"] = format_number(record["vs_avg10_points"], 1, locale, signed=True)
-    last_year = record.get("last_year_percent")
-    if percent is not None and last_year is not None:
-        record["vs_last_year_points"] = round(percent - last_year, 1)
-        record["vs_last_year_text"] = format_number(record["vs_last_year_points"], 1, locale, signed=True)
-
-    # Widths for the fill bar and the ten-year-average marker, clamped so a
-    # reservoir sitting above capacity cannot overflow its track.
-    record["bar_percent"] = round(min(max(percent or 0, 0), 100), 1)
-    if avg10 is not None:
-        record["avg10_bar_percent"] = round(min(max(avg10, 0), 100), 1)
-
-    record["percent_text"] = format_number(percent, 1, locale)
-    record["percent_round"] = format_number(percent, 0, locale)
-    record["volume_text"] = format_number(record.get("volume_hm3"), 0, locale)
-    record["capacity_text"] = format_number(record.get("capacity_hm3"), 0, locale)
-    record["change_text"] = format_number(change, 0, locale, signed=True)
-    record["change_percent_text"] = format_number(record.get("change_percent"), 1, locale, signed=True)
-    record["last_year_text"] = format_number(record.get("last_year_percent"), 1, locale)
-    record["avg10_text"] = format_number(avg10, 1, locale)
-    return record
-
-
-# --------------------------------------------------------------------------
-# commands
-# --------------------------------------------------------------------------
-
-def command_search(args):
-    index = build_index()
-    needle = fold(" ".join(args.term))
-    matches = [entry for entry in index if needle in fold(entry["name"])] if needle else index
-    if not matches:
-        print(f"No reservoir matches {' '.join(args.term)!r}", file=sys.stderr)
-        return 1
-    print(f"{'id':>5}  {'name':<32} {'basin':<22} {'cap hm3':>8} {'now hm3':>8}  fill")
-    for entry in matches:
-        capacity = entry["capacity_hm3"] or 0
-        volume = entry["volume_hm3"] or 0
-        fill = f"{100 * volume / capacity:5.1f}%" if capacity else "    —"
-        print(f"{entry['id']:>5}  {entry['name'][:32]:<32} {entry['basin'][:22]:<22} "
-              f"{capacity:>8.0f} {volume:>8.0f}  {fill}")
-    print(f"\n{len(matches)} reservoir(s). Put the ids in the plugin's Embalses field, "
-          f"or in config.json to change the default.", file=sys.stderr)
-    return 0
-
-
-# TRMNL caps a polling payload at 100 kB, and every reservoir in Spain travels
-# in this one so the plugin's form field can name any of them. Repeating long
-# key names 374 times cost more than all the values put together, so entries are
-# short keys holding plain numbers, and the templates do the formatting:
-#
-#   id  page id      n   name        b  basin     pv province   r  river
-#   v   hm3 stored   c   hm3 total   d  hm3 change this week
-#   p   % full       ly  % same week last year     a  % ten-year average
-#
-# The figures that only a reservoir's own page carries, cached between runs.
-DETAIL_FIELDS = (
-    "change_percent", "last_year_hm3", "last_year_percent", "last_year_label",
-    "avg10_hm3", "avg10_percent", "province", "river", "basin",
-)
-DETAIL_DELAY = 0.7
-
-
 def number(value):
     """Trim a float to an int where it is whole, to keep the payload small."""
     if value is None:
@@ -423,199 +204,199 @@ def number(value):
     return int(value) if float(value).is_integer() else round(float(value), 1)
 
 
-def load_detail_cache(path):
-    try:
-        with open(path, encoding="utf-8") as fh:
-            cache = json.load(fh)
-    except (OSError, ValueError):
-        return {"as_of": None, "reservoirs": {}}
-    cache.setdefault("as_of", None)
-    cache.setdefault("reservoirs", {})
-    return cache
+# --------------------------------------------------------------------------
+# the reservoir table (ids, display names, provinces, rivers)
+# --------------------------------------------------------------------------
+
+def fold(text):
+    """Lowercase and strip accents, for comparing names and search terms."""
+    stripped = unicodedata.normalize("NFD", text)
+    stripped = "".join(c for c in stripped if unicodedata.category(c) != "Mn")
+    return stripped.lower()
 
 
-def save_detail_cache(path, cache):
-    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+def display_name(miteco_name):
+    """'Viñuela, La' -> 'La Viñuela', 'Loteta (La)' -> 'La Loteta'."""
+    match = (re.fullmatch(r"(.*?),\s*(El|La|Los|Las|O|A|Os|As)", miteco_name)
+             or re.fullmatch(r"(.*?)\s*\((El|La|Los|Las)\)", miteco_name))
+    return f"{match.group(2)} {match.group(1)}" if match else miteco_name
+
+
+def load_table(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def save_table(path, table):
+    table.sort(key=lambda entry: int(entry["id"]))
     with open(path, "w", encoding="utf-8") as fh:
-        json.dump(cache, fh, ensure_ascii=False, indent=2, sort_keys=True)
+        json.dump(table, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
 
 
-def refresh_detail(cache, index, as_of, path, cache_seconds=0, force=False):
-    """Top the cache up with the per-reservoir figures the basin pages omit.
-
-    A reservoir's own page is the only place carrying last year and the ten-year
-    average, and those move once a week with everything else. So the whole set is
-    refetched when the site's date changes, and otherwise only the reservoirs
-    missing from the cache (new ones, or a run that was cut short).
-    """
-    # Each entry remembers the date it was fetched for. Selecting on that rather
-    # than on one flag for the whole cache means a page that failed — or was
-    # never fetched — is picked up again next run, instead of keeping last
-    # week's figures behind a cache that has already declared itself current.
-    def outdated(entry):
-        stored = cache["reservoirs"].get(str(entry["id"]), {})
-        return force or stored.get("fetched_for") != as_of
-
-    wanted = [e for e in index if outdated(e)]
-    if not wanted:
-        return 0
-
-    fresh = len(wanted) == len(index)
-    skipped = 0
-    print(f"Refreshing detail for {len(wanted)} reservoir(s)"
-          f"{' (new week)' if fresh else ''}...", file=sys.stderr)
-    done = 0
-    for entry in wanted:
-        url = reservoir_url(entry["id"], entry["slug"])
-        try:
-            record = parse_reservoir(fetch(url, cache_seconds=cache_seconds), entry["id"], url)
-        except RuntimeError as error:
-            # One unreadable page should not cost us the other 800. Stamp it so
-            # it waits for the next publication rather than being retried every
-            # run: several hundred of the smaller reservoirs have no weekly
-            # block at all, and retrying them daily is a few hundred needless
-            # requests a day against someone else's site.
-            print(f"  skipped {entry['name']} ({entry['id']}): {error}", file=sys.stderr)
-            cache["reservoirs"].setdefault(str(entry["id"]), {})["fetched_for"] = as_of
-            skipped += 1
+def reconcile(table, current_keys):
+    """Give every reservoir in this week's data an entry, adding new ones."""
+    known = {(e["miteco_basin"], e["miteco_name"]): e for e in table}
+    next_id = max([FIRST_NEW_ID - 1] + [int(e["id"]) for e in table]) + 1
+    added = []
+    for basin, name in sorted(current_keys):
+        if (basin, name) in known:
             continue
-        stored = {key: record[key] for key in DETAIL_FIELDS if record.get(key) is not None}
-        stored["fetched_for"] = as_of
-        cache["reservoirs"][str(entry["id"])] = stored
-        done += 1
-        # Save as we go: a run that is cut short keeps its work, and the next one
-        # picks up only what is still missing.
-        if done % 50 == 0:
-            save_detail_cache(path, cache)
-        time.sleep(DETAIL_DELAY)
-    cache["as_of"] = as_of
-    save_detail_cache(path, cache)
-    if skipped:
-        print(f"  {skipped} had no weekly figures on their own page; they keep "
-              f"their basin-table numbers and will be tried again next week.",
-              file=sys.stderr)
-    return done
+        entry = {"id": str(next_id), "miteco_basin": basin, "miteco_name": name,
+                 "name": display_name(name), "basin": SHORT_BASIN.get(basin, basin)}
+        table.append(entry)
+        known[(basin, name)] = entry
+        added.append(entry)
+        next_id += 1
+    return known, added
 
+
+# --------------------------------------------------------------------------
+# commands
+# --------------------------------------------------------------------------
+
+def command_search(args):
+    table = load_table(args.table)
+    try:
+        with open(args.out, encoding="utf-8") as fh:
+            figures = {r["id"]: r for r in json.load(fh)["reservoirs"]}
+    except (OSError, ValueError, KeyError):
+        figures = {}
+    needle = fold(" ".join(args.term))
+    matches = [e for e in table
+               if not needle or needle in fold(e["name"]) or needle in fold(e["miteco_name"])]
+    if not matches:
+        print(f"No reservoir matches {' '.join(args.term)!r}", file=sys.stderr)
+        return 1
+    print(f"{'id':>5}  {'name':<30} {'basin':<20} {'province':<14} {'cap hm3':>8}  fill")
+    for entry in sorted(matches, key=lambda e: fold(e["name"])):
+        record = figures.get(entry["id"], {})
+        fill = f"{record['p']:5.1f}%" if "p" in record else "    —"
+        capacity = record.get("c", 0)
+        print(f"{entry['id']:>5}  {entry['name'][:30]:<30} {entry['basin'][:20]:<20} "
+              f"{entry.get('province', '')[:14]:<14} {capacity:>8.0f}  {fill}")
+    print(f"\n{len(matches)} reservoir(s). Put the ids in the plugin's Embalses field, "
+          f"or in config.json to change the default.", file=sys.stderr)
+    return 0
+
+
+# TRMNL caps a polling payload at 100 kB, and every reservoir travels in this
+# one so the plugin's form field can name any of them. Entries use short keys
+# holding plain numbers, and the templates do the formatting:
+#
+#   id  id           n   name        b  basin     pv province   r  river
+#   v   hm3 stored   c   hm3 total   d  hm3 change this week
+#   p   % full       ly  % same week last year     a  % ten-year average
 
 def command_build(args):
     with open(args.config, encoding="utf-8") as fh:
         config = json.load(fh)
     locale = config.get("number_format", "es")
-    cache_seconds = args.cache
 
-    # The home page occasionally comes back as something other than the home
-    # page — a block or error page from in front of the site, which is short and
-    # has no summary section in it. Retry before giving up, and if it keeps
-    # happening say what actually arrived instead of just "not found".
-    home = national = None
-    for attempt in range(3):
-        home = fetch(BASE + "/", cache_seconds=cache_seconds)
-        try:
-            national = decorate(parse_national(home), locale)
-            break
-        except RuntimeError:
-            print(f"  attempt {attempt + 1}: {describe(home)}", file=sys.stderr)
-            if attempt < 2:
-                time.sleep(5)
-    if national is None:
-        print(f"The home page did not contain the national summary. Received: "
-              f"{describe(home)}", file=sys.stderr)
-        return 1
-    as_of = national.get("as_of")
-    if not as_of:
-        # Everything downstream keys off this date. Without it the detail cache
-        # can never match, so every run would read all ~375 reservoir pages
-        # instead of 16 — against someone else's site, and quietly, because the
-        # run would still succeed. Stop instead.
-        print("Could not read the data date from the home page; stopping rather "
-              "than refetching every reservoir. The page layout has probably "
-              "changed — check parse_stats.", file=sys.stderr)
+    try:
+        series = load_series(args.source)
+    except (RuntimeError, OSError, zipfile.BadZipFile, subprocess.CalledProcessError) as error:
+        print(f"Could not read MITECO's database: {error}", file=sys.stderr)
         return 1
 
-    # The basin tables report weekly figures for about 374 of the ~990 reservoirs
-    # on the site; the rest are small enough that only their own page carries a
-    # number. Those reported ones are what the plugin offers, which keeps the
-    # payload small and the crawl polite.
-    index = [e for e in build_index(cache_seconds=cache_seconds) if e.get("capacity_hm3")]
+    latest = max(when for points in series.values() for when in points)
+    current = {key: points for key, points in series.items() if latest in points}
+    previous_dates = sorted({w for p in current.values() for w in p if w < latest})
+    previous = previous_dates[-1] if previous_dates else None
 
-    cache = load_detail_cache(args.detail)
-    if not args.skip_detail:
-        refresh_detail(cache, index, as_of, args.detail,
-                       cache_seconds=cache_seconds, force=args.refresh_detail)
+    table = load_table(args.table)
+    known, added = reconcile(table, current.keys())
+    if added:
+        save_table(args.table, table)
+        print(f"New in MITECO's data: " + ", ".join(
+            f"{e['name']} ({e['id']})" for e in added), file=sys.stderr)
 
     reservoirs = []
-    for entry in index:
-        detail = cache["reservoirs"].get(str(entry["id"]), {})
-        capacity = entry["capacity_hm3"] or 0
-        volume = entry["volume_hm3"] or 0
+    totals = {"capacity": 0.0, "volume": 0.0, "previous": 0.0}
+    for key, points in current.items():
+        entry = known[key]
+        capacity, volume = points[latest]
+        before = points.get(previous) if previous else None
+        change = volume - before[1] if before else 0
+        totals["capacity"] += capacity
+        totals["volume"] += volume
+        totals["previous"] += before[1] if before else volume
+        last_year, average = history(points, latest)
         record = {
-            "id": str(entry["id"]),
+            "id": entry["id"],
             "n": entry["name"],
-            "b": detail.get("basin") or entry["basin"],
+            "b": entry["basin"],
             "v": number(volume),
             "c": number(capacity),
-            "d": number(entry["change_hm3"] or 0),
+            "d": number(change),
             "p": round(100.0 * volume / capacity, 1) if capacity else 0,
         }
-        for key, source in (("pv", "province"), ("r", "river")):
-            if detail.get(source):
-                record[key] = detail[source]
-        for key, source in (("ly", "last_year_percent"), ("a", "avg10_percent")):
-            if detail.get(source) is not None:
-                record[key] = round(detail[source], 1)
+        for short, field in (("pv", "province"), ("r", "river")):
+            if entry.get(field):
+                record[short] = entry[field]
+        if last_year is not None:
+            record["ly"] = round(last_year, 1)
+        if average is not None:
+            record["a"] = round(average, 1)
         reservoirs.append(record)
+    reservoirs.sort(key=lambda r: fold(r["n"]))
+
+    national_change = totals["volume"] - totals["previous"]
+    national = {
+        "percent_text": format_number(100.0 * totals["volume"] / totals["capacity"], 1, locale),
+        "volume_text": format_number(totals["volume"], 0, locale),
+        "capacity_text": format_number(totals["capacity"], 0, locale),
+        "change_text": format_number(national_change, 0, locale, signed=True),
+        "trend_glyph": "▬" if not national_change else ("▲" if national_change > 0 else "▼"),
+    }
 
     default_ids = [str(value) for value in (config.get("reservoirs") or [])]
     payload = {
         "title": config.get("title", "Embalses"),
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
-        "as_of": as_of,
-        "as_of_label": national.get("as_of_label"),
-        "source": BASE,
+        "as_of": latest.isoformat(),
+        "as_of_label": latest.strftime("%d/%m/%Y"),
+        "source": SOURCE_PAGE,
         "count": len(reservoirs),
         "default_ids": ",".join(default_ids),
-        "last_year_label": national.get("last_year_label"),
+        "last_year_label": str(latest.year - 1),
         "reservoirs": reservoirs,
-        # One object, so this one keeps its formatted strings: it is where the
-        # thousands separators actually matter (35.073 hm3).
-        "national": {key: national[key] for key in (
-            "percent_text", "volume_text", "capacity_text", "change_text", "trend_glyph",
-        ) if national.get(key) is not None},
+        "national": national,
     }
 
-    # embalses.net moves once a week, so most runs produce the same figures with
-    # a fresh timestamp. Keep the old timestamp in that case, and the daily
-    # Action has nothing to commit instead of committing noise.
-    previous = None
+    # MITECO publishes once a week, so most daily runs produce the same figures
+    # with a fresh timestamp. Keep the old timestamp then, and the Action has
+    # nothing to commit instead of committing noise.
+    old = None
     if os.path.exists(args.out):
         try:
             with open(args.out, encoding="utf-8") as fh:
-                previous = json.load(fh)
+                old = json.load(fh)
         except (OSError, ValueError):
-            previous = None
+            old = None
     unchanged = False
-    if previous:
-        before = {k: v for k, v in previous.items() if k != "generated_at"}
-        after = {k: v for k, v in payload.items() if k != "generated_at"}
-        unchanged = before == after
+    if old:
+        strip = lambda p: {k: v for k, v in p.items() if k != "generated_at"}
+        unchanged = strip(old) == strip(payload)
         if unchanged:
-            payload["generated_at"] = previous.get("generated_at", payload["generated_at"])
+            payload["generated_at"] = old.get("generated_at", payload["generated_at"])
 
-    # A parser that half-survives a redesign produces a short payload rather
-    # than an error, and writing it would blank or gut the screen. Refuse, and
-    # leave the last good payload in place.
-    previous_count = len(previous.get("reservoirs", [])) if previous else 0
+    # A half-broken export produces a short payload rather than an error, and
+    # writing it would gut the screen. Refuse, and keep the last good payload.
+    old_count = len(old.get("reservoirs", [])) if old else 0
     if not reservoirs:
-        print("Parsed no reservoirs at all; refusing to publish an empty "
-              "payload. The site's markup has probably changed.", file=sys.stderr)
+        print("No reservoirs in the latest week; refusing to publish.", file=sys.stderr)
         return 1
-    if previous_count and len(reservoirs) < previous_count * 0.6:
-        print(f"Parsed only {len(reservoirs)} reservoirs, down from "
-              f"{previous_count}; refusing to publish. Re-run with --force-write "
-              f"if the drop is real.", file=sys.stderr)
-        if not args.force_write:
-            return 1
+    if old_count and len(reservoirs) < old_count * 0.6 and not args.force_write:
+        print(f"Only {len(reservoirs)} reservoirs, down from {old_count}; refusing "
+              f"to publish. Re-run with --force-write if the drop is real.",
+              file=sys.stderr)
+        return 1
+    if old and old.get("as_of", "") > payload["as_of"] and not args.force_write:
+        print(f"MITECO's latest week ({payload['as_of']}) is older than the "
+              f"published one ({old['as_of']}); refusing to go backwards.",
+              file=sys.stderr)
+        return 1
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
@@ -625,16 +406,16 @@ def command_build(args):
     if size > 100 * 1024:
         print(f"WARNING: {size} bytes is over TRMNL's 100 kB polling limit; the "
               f"plugin will refuse this payload.", file=sys.stderr)
-    elif size > 90 * 1024:
-        print(f"Note: {size} bytes, within 10% of TRMNL's 100 kB limit.",
-              file=sys.stderr)
     print(f"Wrote {args.out} ({'unchanged' if unchanged else 'updated'}): "
-          f"{len(reservoirs)} reservoirs, {size // 1024} kB, data of {national.get('as_of_label')}")
+          f"{len(reservoirs)} reservoirs, {size // 1024} kB, data of {payload['as_of_label']}")
     return 0
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--table", default=os.path.join(ROOT, "data", "reservoirs.json"),
+                        help="ids, display names, provinces and rivers")
+    parser.add_argument("--out", default=os.path.join(ROOT, "docs", "trmnl.json"))
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     search = subparsers.add_parser("search", help="find a reservoir id by name")
@@ -643,17 +424,10 @@ def main(argv=None):
 
     build = subparsers.add_parser("build", help="write the TRMNL JSON payload")
     build.add_argument("--config", default=os.path.join(ROOT, "config.json"))
-    build.add_argument("--out", default=os.path.join(ROOT, "docs", "trmnl.json"))
-    build.add_argument("--detail", default=os.path.join(ROOT, "data", "detail.json"),
-                       help="cache of the per-reservoir figures the basin pages omit")
+    build.add_argument("--source", help="a local BD-Embalses .zip or .mdb, "
+                                        "instead of downloading it")
     build.add_argument("--force-write", action="store_true",
                        help="publish even if the reservoir count has collapsed")
-    build.add_argument("--refresh-detail", action="store_true",
-                       help="refetch every reservoir page, not just the missing ones")
-    build.add_argument("--skip-detail", action="store_true",
-                       help="do not touch the detail cache (quick local run)")
-    build.add_argument("--cache", type=int, default=0,
-                       help="serve pages from .cache/ for N seconds (development)")
     build.set_defaults(func=command_build)
 
     args = parser.parse_args(argv)

@@ -86,7 +86,7 @@ PAGE = """<!DOCTYPE html>
 {steps}
 
   <footer>
-    Data and graphs from <a href="https://www.embalses.net">Embalses.net</a> (CC BY 4.0).
+    Data from MITECO's <a href="https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/boletin-hidrologico.html">Boletín Hidrológico</a>; graphs from <a href="https://www.embalses.net">Embalses.net</a> (CC BY 4.0).
     Repository: <a href="https://github.com/{repo}">{repo}</a>.
   </footer>
 </main>

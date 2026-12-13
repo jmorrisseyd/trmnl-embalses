@@ -52,7 +52,7 @@
 <main>
   <h1>Paste into TRMNL</h1>
   <p class="sub">The six blocks the plugin settings ask for, in order. Built from
-     <code>src/</code>; figures as of 07/12/2026.</p>
+     <code>src/</code>; figures as of 08/12/2026.</p>
 
   <div class="note">
     <b>Two things that go wrong when done by eye.</b> The Form Fields box wants a
@@ -84,7 +84,7 @@
       <pre id="block2">- keyname: reservoir_ids
   name: Embalses
   field_type: multi_string
-  description: Ids de embalses.net separados por comas, en el orden que quieras verlos. El id es el número de la URL, así que embalses.net/pantano-871-rules.html es 871.
+  description: Ids separados por comas, en el orden que quieras verlos. Son los ids de embalses.net (el número de la URL: embalses.net/pantano-871-rules.html es 871); la lista completa está en data/reservoirs.json del repositorio.
   help_text: Ejemplo:&amp;nbsp; 871,795,830
   default: &quot;795,830,816,799&quot;
 - keyname: chart
@@ -127,7 +127,7 @@
 {% comment %} TRMNL stores a select&#x27;s value parameterised (&quot;España&quot; -&gt; &quot;espana&quot;),
    so match loosely on a downcased value rather than on the exact label. {% endcomment %}
 {% assign footer_mode = trmnl.plugin_settings.custom_fields_values.footer | default: &quot;espana&quot; | downcase %}
-{% comment %} The payload carries every reservoir embalses.net reports weekly, as
+{% comment %} The payload carries every reservoir in MITECO&#x27;s weekly bulletin, as
    short keys holding plain numbers, because TRMNL caps a polling payload at
    100 kB: n name, b basin, pv province, r river, v hm3 stored, c hm3 total,
    d hm3 change this week, p % full, ly % same week last year, a % ten-year
@@ -183,7 +183,7 @@
 {% if shown == 0 %}
   &lt;div class=&quot;layout layout--col layout--center&quot; style=&quot;text-align: center;&quot;&gt;
     &lt;div class=&quot;title&quot;&gt;Ningún embalse seleccionado&lt;/div&gt;
-    &lt;div class=&quot;description&quot;&gt;Pon los ids de embalses.net en el campo &quot;Embalses&quot; del plugin, separados por comas&lt;/div&gt;
+    &lt;div class=&quot;description&quot;&gt;Pon los ids de los embalses en el campo &quot;Embalses&quot; del plugin, separados por comas&lt;/div&gt;
   &lt;/div&gt;
 
 {% elsif shown == 1 and chart_kind == &quot;entradas&quot; %}
@@ -339,7 +339,7 @@
     </div>
     <div class="step__body">
       <pre id="block4">{% assign heading = trmnl.plugin_settings.custom_fields_values.heading | default: title | default: &quot;Embalses&quot; %}
-{% comment %} The payload carries every reservoir embalses.net reports weekly, as
+{% comment %} The payload carries every reservoir in MITECO&#x27;s weekly bulletin, as
    short keys holding plain numbers, because TRMNL caps a polling payload at
    100 kB: n name, b basin, pv province, r river, v hm3 stored, c hm3 total,
    d hm3 change this week, p % full, ly % same week last year, a % ten-year
@@ -433,7 +433,7 @@
     </div>
     <div class="step__body">
       <pre id="block5">{% assign heading = trmnl.plugin_settings.custom_fields_values.heading | default: title | default: &quot;Embalses&quot; %}
-{% comment %} The payload carries every reservoir embalses.net reports weekly, as
+{% comment %} The payload carries every reservoir in MITECO&#x27;s weekly bulletin, as
    short keys holding plain numbers, because TRMNL caps a polling payload at
    100 kB: n name, b basin, pv province, r river, v hm3 stored, c hm3 total,
    d hm3 change this week, p % full, ly % same week last year, a % ten-year
@@ -539,7 +539,7 @@
     </div>
     <div class="step__body">
       <pre id="block6">{% assign heading = trmnl.plugin_settings.custom_fields_values.heading | default: title | default: &quot;Embalses&quot; %}
-{% comment %} The payload carries every reservoir embalses.net reports weekly, as
+{% comment %} The payload carries every reservoir in MITECO&#x27;s weekly bulletin, as
    short keys holding plain numbers, because TRMNL caps a polling payload at
    100 kB: n name, b basin, pv province, r river, v hm3 stored, c hm3 total,
    d hm3 change this week, p % full, ly % same week last year, a % ten-year
@@ -614,7 +614,7 @@
 
 
   <footer>
-    Data and graphs from <a href="https://www.embalses.net">Embalses.net</a> (CC BY 4.0).
+    Data from MITECO's <a href="https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/boletin-hidrologico.html">Boletín Hidrológico</a>; graphs from <a href="https://www.embalses.net">Embalses.net</a> (CC BY 4.0).
     Repository: <a href="https://github.com/jmorrisseyd/trmnl-embalses">jmorrisseyd/trmnl-embalses</a>.
   </footer>
 </main>

@@ -1,7 +1,8 @@
 # trmnl-embalses
 
 A [TRMNL](https://usetrmnl.com) plugin showing the state of one or more Spanish
-reservoirs, with the figures scraped from [embalses.net](https://www.embalses.net).
+reservoirs, with the figures from the weekly [Boletín Hidrológico](https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/boletin-hidrologico.html)
+of the Ministerio para la Transición Ecológica (MITECO).
 
 For each reservoir the screen shows how full it is now, how much water that is
 against capacity, the change over the past week, and — as a marker on the fill
@@ -14,17 +15,18 @@ and `quadrant`.
 
 ## How it fits together
 
-embalses.net publishes HTML, and TRMNL's polling strategy wants JSON, so
-something has to sit in between:
+MITECO publishes every reservoir's weekly figures since 1988 as one Microsoft
+Access database, and TRMNL's polling strategy wants JSON, so something has to
+sit in between:
 
 ```
-embalses.net  ->  scripts/embalses.py (GitHub Action, daily)  ->  docs/trmnl.json  ->  TRMNL polls it
-                        \-> data/detail.json (per-reservoir figures, refreshed weekly)
+MITECO BD-Embalses.zip  ->  scripts/embalses.py (GitHub Action, daily)  ->  docs/trmnl.json  ->  TRMNL polls it
+                                  \-> data/reservoirs.json (ids, names, provinces, rivers)
 ```
 
 The Action commits the JSON back to this repository, so there is no server to
-run and nothing to pay for. The payload carries **every reservoir embalses.net
-reports weekly figures for** (about 374 of them), and you choose which to show
+run and nothing to pay for. The payload carries **every reservoir in MITECO's
+weekly bulletin** (375 of them), and you choose which to show
 from the plugin's own settings in TRMNL — no repo edit needed to change the
 screen.
 
@@ -32,17 +34,19 @@ screen.
 
 ### 1. Find the ids you want
 
-A reservoir's id is the number in its embalses.net URL — `Rules` at
-`embalses.net/pantano-871-rules.html` is `871`. You can read them straight off
-the site, or search by name here:
+The ids are the ones [embalses.net](https://www.embalses.net) uses — `Rules` at
+`embalses.net/pantano-871-rules.html` is `871` — kept from when this plugin read
+that site, so existing settings still work. They are listed with every
+reservoir's name in [`data/reservoirs.json`](data/reservoirs.json), or search by
+name here:
 
 ```bash
 python3 scripts/embalses.py search cenajo
 ```
 
 ```
-   id  name                             basin                   cap hm3  now hm3  fill
-  795  El Cenajo                        Segura                      437      278   63.6%
+   id  name                           basin                province        cap hm3  fill
+  795  El Cenajo                      Segura               Albacete            437   50.6%
 ```
 
 You type those ids into the plugin's **Embalses** field in TRMNL (step 3), most
@@ -60,18 +64,24 @@ empty:
 ```
 
 Figures are written the Spanish way (86,5%), by the templates for each
-reservoir and by the scraper for the national line.
+reservoir and by the build script for the national line.
 
-Run the build once to check it works and to see the data you will get. The
-first run reads every reservoir's own page to fill `data/detail.json`, which
-takes a few minutes; later runs only top it up:
+Run the build once to check it works and to see the data you will get. It
+downloads MITECO's database (about 10 MB) and reads it with
+[mdbtools](https://github.com/mdbtools/mdbtools), so install that first
+(`brew install mdbtools`, or `apt-get install mdbtools`):
 
 ```bash
 python3 scripts/embalses.py build
 ```
 
-That writes `docs/trmnl.json`. The scraper is standard library only — no
-`pip install` needed, here or in the Action.
+That writes `docs/trmnl.json`. Apart from mdbtools the script is standard
+library only — no `pip install` needed, here or in the Action. Pass
+`--source BD-Embalses.zip` to build from a copy you already have.
+
+A reservoir MITECO starts reporting is added to `data/reservoirs.json` with a
+new id from 5000 up; give it a nicer name, province and river there by hand if
+you like.
 
 ### 2. Publish the JSON
 
@@ -198,7 +208,7 @@ open preview.html
 ## What the payload looks like
 
 TRMNL rejects a polling payload over 100 kB, and this one carries every
-reservoir so the form field can name any of them. Repeating long key names 374
+reservoir so the form field can name any of them. Repeating long key names 375
 times cost more than all the values put together, so entries are short keys
 holding plain numbers and the templates do the formatting. That is 45 kB:
 
@@ -217,7 +227,7 @@ holding plain numbers and the templates do the formatting. That is 45 kB:
 
 | key | meaning | key | meaning |
 |-----|---------|-----|---------|
-| `id` | the number in the page URL | `v` | hm³ stored |
+| `id` | the embalses.net id | `v` | hm³ stored |
 | `n` | name | `c` | hm³ capacity |
 | `b` | basin | `d` | hm³ change this week |
 | `pv` | province | `p` | % full |
@@ -231,17 +241,18 @@ the nine reservoirs holding over 1.000 hm³.
 
 ## Data source and courtesy
 
-The figures belong to [embalses.net](https://www.embalses.net), which compiles
-them from the Ministerio para la Transición Ecológica, AEMET, the SAIH networks
-of the river authorities, CEDEX and SIAR. Keep the attribution on screen or in
-your plugin description if you share this.
+The figures are the Ministerio para la Transición Ecológica's weekly
+[Boletín Hidrológico](https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/boletin-hidrologico.html)
+database (`BD-Embalses.zip`). A daily run is one download. "Same week last
+year" is the reading nearest the same date a year earlier, and the ten-year
+average is the mean of the ten previous years' readings for that week, each
+taken against that week's own capacity — so it differs a little from what
+embalses.net showed where a reservoir's capacity has changed.
 
-The scraper identifies itself, pauses between requests and obeys `robots.txt`.
-A daily run costs sixteen requests — the basin pages, which carry the current
-figures for everyone. The reservoirs' own pages are the only source for last
-year and the ten-year average, so those are fetched once per reservoir per week,
-when the site's data date changes, and cached in `data/detail.json` in between.
-Please leave that shape alone; it is someone else's site.
+Until December 2026 the figures were scraped from
+[embalses.net](https://www.embalses.net), which compiles the same bulletin and
+began refusing automated requests then. Provinces and rivers in
+`data/reservoirs.json` come from that site, as do the optional charts below.
 
 ## Licence
 
