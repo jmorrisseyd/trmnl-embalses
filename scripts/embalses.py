@@ -28,6 +28,7 @@ reservoir MITECO adds later gets a new id there automatically.
 
 import argparse
 import csv
+import http.client
 import io
 import json
 import os
@@ -70,18 +71,47 @@ FIRST_NEW_ID = 5000
 # fetching and reading the database
 # --------------------------------------------------------------------------
 
-def download(url, retries=3):
-    """GET a URL into memory, retrying transient failures."""
-    for attempt in range(retries):
+def download(url, retries=6):
+    """GET a URL into memory, resuming where a dropped connection left off.
+
+    MITECO's server cuts responses off at 8 MiB and the archive is larger, so a
+    plain GET never completes. Ask for the rest with a Range request each time
+    the connection drops, until the whole Content-Length has arrived.
+    """
+    data = bytearray()
+    total = None
+    failures = 0
+    while True:
+        headers = {"User-Agent": USER_AGENT}
+        if data:
+            headers["Range"] = f"bytes={len(data)}-"
         try:
-            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            request = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(request, timeout=120) as response:
-                return response.read()
-        except (urllib.error.URLError, TimeoutError, OSError) as error:
-            if attempt == retries - 1:
+                if data and response.status != 206:
+                    data.clear()  # the server ignored the Range; start over
+                if total is None or response.status != 206:
+                    length = response.headers.get("Content-Length")
+                    total = int(length) if length else None
+                while True:
+                    chunk = response.read(1 << 20)
+                    if not chunk:
+                        break
+                    data.extend(chunk)
+        except (urllib.error.URLError, TimeoutError, OSError,
+                http.client.HTTPException) as error:
+            failures += 1
+            if failures > retries:
                 raise RuntimeError(f"could not fetch {url}: {error}") from error
-            time.sleep(5 * (attempt + 1))
-    raise AssertionError("unreachable")
+            print(f"  connection dropped at {len(data)} bytes ({error.__class__.__name__}); "
+                  f"resuming", file=sys.stderr)
+            time.sleep(2 * failures)
+            continue
+        if total is None or len(data) >= total:
+            return bytes(data)
+        failures += 1
+        if failures > retries:
+            raise RuntimeError(f"could not fetch {url}: got {len(data)} of {total} bytes")
 
 
 def to_number(text):
