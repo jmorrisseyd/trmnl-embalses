@@ -181,7 +181,7 @@ years:
 | File | Used on |
 |------|---------|
 | `<id>-anual-2.svg`, `<id>-historico-2.svg` | the OG, 560x340 |
-| `<id>-anual-2-lg.svg`, `<id>-historico-2-lg.svg` | the TRMNL X, 560x540, which has the height to spare |
+| `<id>-anual-2-lg.svg`, `<id>-historico-2-lg.svg` | the TRMNL X, 560x680, tall enough to fill its screen |
 
 The template picks between the two with a width media query (the X renders
 1872px wide, the OG 800px).

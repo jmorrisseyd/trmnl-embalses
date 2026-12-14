@@ -10,7 +10,7 @@ Each comes in two sizes, because type that reads well across the whole screen
 is unreadable once the chart is shrunk into half of it:
 
     <id>-anual.svg,   <id>-historico.svg     760x300, one reservoir on screen
-    <id>-anual-2-lg.svg, ...-historico-2-lg  560x540, the same for the TRMNL X,
+    <id>-anual-2-lg.svg, ...-historico-2-lg  560x680, the same for the TRMNL X,
                                              which has the height to spare
     <id>-anual-2.svg, <id>-historico-2.svg   560x340, two side by side: larger
                                              type, no title (the column above
@@ -109,8 +109,9 @@ class Canvas:
 FULL = Canvas(760, 300, left=46, right=12, top=34, bottom=28, font=15, title=True)
 HALF = Canvas(560, 340, left=64, right=10, top=40, bottom=34, font=20, title=False,
               simple=True)
-# The X has room for half-width charts nearly as tall as they are wide.
-HALF_TALL = Canvas(560, 540, left=64, right=10, top=40, bottom=34, font=20, title=False,
+# The X has room for half-width charts taller than they are wide: 680 fills
+# the height the two-column view leaves on its 1872x1404 screen.
+HALF_TALL = Canvas(560, 680, left=64, right=10, top=40, bottom=34, font=20, title=False,
                    simple=True)
 
 
