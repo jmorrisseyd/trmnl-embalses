@@ -129,6 +129,43 @@
     </div>
   </div>
 
+{% elsif shown == 2 and chart_kind != "" %}
+  {% comment %} Two reservoirs with a chart: side by side, each with its own
+     chart, so the two can be compared at a glance. These use the "-2" charts,
+     drawn for half the width with larger type and no title. Both share the
+     same 0–100% scale, so the fills compare directly. {% endcomment %}
+  <div class="layout layout--col gap--distribute">
+    <div class="grid grid--cols-2" style="gap: 28px;">
+      {% for r in list %}
+        <div class="col flex flex--col flex--left gap--small">
+          <div class="flex flex--row flex--between flex--bottom" style="width: 100%;">
+            <div class="flex flex--col flex--left gap--none">
+              <span class="title">{{ r.n }}</span>
+              <span class="label label--small">{{ r.b }}{% if r.pv %} &middot; {{ r.pv }}{% endif %} &middot; {{ r.v }} / {{ r.c }} hm&sup3;</span>
+            </div>
+            <span class="value value--small value--tnums">{{ r.p | round: 1 | replace: ".", "," }}%</span>
+          </div>
+          <img class="emb-chart" src="{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2.svg"
+               alt="Gráfico del embalse {{ r.n }}" />
+          <span class="label label--small">Semana {% if r.d > 0 %}▲ +{% elsif r.d < 0 %}▼ {% else %}▬ {% endif %}{{ r.d }} hm&sup3; &middot; {{ last_year_label | default: "Año pasado" }} {% if r.ly %}{{ r.ly | round: 1 | replace: ".", "," }}%{% else %}—{% endif %} &middot; Media {% if r.a %}{{ r.a | round: 1 | replace: ".", "," }}%{% else %}—{% endif %}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% unless footer_mode contains "ningun" %}
+      <div class="flex flex--row flex--between flex--bottom" style="border-top: 2px solid black; padding-top: 6px;">
+      {% if footer_mode contains "conjunto" %}
+        {% assign sum_volume = 0 %}{% assign sum_capacity = 0 %}{% assign sum_change = 0 %}
+        {% for r in list %}{% assign sum_volume = sum_volume | plus: r.v %}{% assign sum_capacity = sum_capacity | plus: r.c %}{% assign sum_change = sum_change | plus: r.d %}{% endfor %}
+        <span class="label label--small">Conjunto{% if sum_capacity > 0 %} {{ sum_volume | times: 100.0 | divided_by: sum_capacity | round: 1 | replace: ".", "," }}%{% endif %} &middot; {{ sum_volume }} / {{ sum_capacity }} hm&sup3; &middot; {% if sum_change > 0 %}+{% endif %}{{ sum_change }} hm&sup3; en la semana</span>
+      {% else %}
+        <span class="label label--small">España {{ national.percent_text }}% &middot; {{ national.volume_text }} / {{ national.capacity_text }} hm&sup3; &middot; {{ national.trend_glyph }} {{ national.change_text }} hm&sup3; en la semana</span>
+      {% endif %}
+        <span class="label label--small">datos: MITECO</span>
+      </div>
+    {% endunless %}
+  </div>
+
 {% else %}
   {% comment %} Free space has to go somewhere, and on a 480px screen two rows
      leave a lot of it. Rather than distribute it as gaps, the rows themselves

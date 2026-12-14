@@ -41,7 +41,7 @@ custom_fields:
 - keyname: chart
   name: Gráfico
   field_type: select
-  description: Qué gráfico mostrar cuando hay un solo embalse seleccionado. Anual compara este año con los dos anteriores y con la media y el rango de los últimos 10 años; Histórico son medias mensuales desde 1988. Dibujados con los datos del MITECO.
+  description: Qué gráfico mostrar cuando hay uno o dos embalses seleccionados (con dos, uno al lado del otro). Anual compara este año con los dos anteriores y con la media y el rango de los últimos 10 años; Histórico son medias mensuales desde 1988. Dibujados con los datos del MITECO.
   options:
   - Ninguno
   - Anual

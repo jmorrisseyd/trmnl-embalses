@@ -90,7 +90,7 @@
 - keyname: chart
   name: Gráfico
   field_type: select
-  description: Qué gráfico mostrar cuando hay un solo embalse seleccionado. Anual compara este año con los dos anteriores y con la media y el rango de los últimos 10 años; Histórico son medias mensuales desde 1988. Dibujados con los datos del MITECO.
+  description: Qué gráfico mostrar cuando hay uno o dos embalses seleccionados (con dos, uno al lado del otro). Anual compara este año con los dos anteriores y con la media y el rango de los últimos 10 años; Histórico son medias mensuales desde 1988. Dibujados con los datos del MITECO.
   options:
     - Ninguno
     - Anual
@@ -142,7 +142,8 @@
 {% assign chart_kind = &quot;&quot; %}
 {% if chart_field contains &quot;anual&quot; or chart_field contains &quot;entrada&quot; or chart_field == &quot;si&quot; or chart_field == &quot;sí&quot; %}{% assign chart_kind = &quot;anual&quot; %}
 {% elsif chart_field contains &quot;hist&quot; %}{% assign chart_kind = &quot;historico&quot; %}{% endif %}
-{% if charts_url == blank %}{% assign chart_kind = &quot;&quot; %}{% endif %}
+{% assign charts_base = charts_url | default: &quot;&quot; %}
+{% if charts_base == &quot;&quot; %}{% assign chart_kind = &quot;&quot; %}{% endif %}
 {% assign selection = trmnl.plugin_settings.custom_fields_values.reservoir_ids | default: default_ids %}
 {% assign wanted = selection | split: &quot;,&quot; %}
 {% assign list = &quot;&quot; | split: &quot;,&quot; %}
@@ -189,7 +190,7 @@
        average and range — what the stat tiles say in the plain view, so those
        go. Histórico is monthly means since 1988. Both are drawn from MITECO&#x27;s
        data by scripts/charts.py and published with GitHub Pages. {% endcomment %}
-    &lt;img class=&quot;emb-chart&quot; src=&quot;{{ charts_url }}{{ r.id }}-{{ chart_kind }}.svg&quot;
+    &lt;img class=&quot;emb-chart&quot; src=&quot;{{ charts_base }}{{ r.id }}-{{ chart_kind }}.svg&quot;
          alt=&quot;Gráfico del embalse {{ r.n }}&quot; /&gt;
 
     &lt;div class=&quot;flex flex--row flex--between flex--bottom&quot; style=&quot;border-top: 2px solid black; padding-top: 6px;&quot;&gt;
@@ -249,6 +250,43 @@
         &lt;span class=&quot;label label--small&quot;&gt;{{ national.trend_glyph }} {{ national.change_text }} hm&amp;sup3;&lt;/span&gt;
       &lt;/div&gt;
     &lt;/div&gt;
+  &lt;/div&gt;
+
+{% elsif shown == 2 and chart_kind != &quot;&quot; %}
+  {% comment %} Two reservoirs with a chart: side by side, each with its own
+     chart, so the two can be compared at a glance. These use the &quot;-2&quot; charts,
+     drawn for half the width with larger type and no title. Both share the
+     same 0–100% scale, so the fills compare directly. {% endcomment %}
+  &lt;div class=&quot;layout layout--col gap--distribute&quot;&gt;
+    &lt;div class=&quot;grid grid--cols-2&quot; style=&quot;gap: 28px;&quot;&gt;
+      {% for r in list %}
+        &lt;div class=&quot;col flex flex--col flex--left gap--small&quot;&gt;
+          &lt;div class=&quot;flex flex--row flex--between flex--bottom&quot; style=&quot;width: 100%;&quot;&gt;
+            &lt;div class=&quot;flex flex--col flex--left gap--none&quot;&gt;
+              &lt;span class=&quot;title&quot;&gt;{{ r.n }}&lt;/span&gt;
+              &lt;span class=&quot;label label--small&quot;&gt;{{ r.b }}{% if r.pv %} &amp;middot; {{ r.pv }}{% endif %} &amp;middot; {{ r.v }} / {{ r.c }} hm&amp;sup3;&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;span class=&quot;value value--small value--tnums&quot;&gt;{{ r.p | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;img class=&quot;emb-chart&quot; src=&quot;{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2.svg&quot;
+               alt=&quot;Gráfico del embalse {{ r.n }}&quot; /&gt;
+          &lt;span class=&quot;label label--small&quot;&gt;Semana {% if r.d &gt; 0 %}▲ +{% elsif r.d &lt; 0 %}▼ {% else %}▬ {% endif %}{{ r.d }} hm&amp;sup3; &amp;middot; {{ last_year_label | default: &quot;Año pasado&quot; }} {% if r.ly %}{{ r.ly | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%{% else %}—{% endif %} &amp;middot; Media {% if r.a %}{{ r.a | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%{% else %}—{% endif %}&lt;/span&gt;
+        &lt;/div&gt;
+      {% endfor %}
+    &lt;/div&gt;
+
+    {% unless footer_mode contains &quot;ningun&quot; %}
+      &lt;div class=&quot;flex flex--row flex--between flex--bottom&quot; style=&quot;border-top: 2px solid black; padding-top: 6px;&quot;&gt;
+      {% if footer_mode contains &quot;conjunto&quot; %}
+        {% assign sum_volume = 0 %}{% assign sum_capacity = 0 %}{% assign sum_change = 0 %}
+        {% for r in list %}{% assign sum_volume = sum_volume | plus: r.v %}{% assign sum_capacity = sum_capacity | plus: r.c %}{% assign sum_change = sum_change | plus: r.d %}{% endfor %}
+        &lt;span class=&quot;label label--small&quot;&gt;Conjunto{% if sum_capacity &gt; 0 %} {{ sum_volume | times: 100.0 | divided_by: sum_capacity | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%{% endif %} &amp;middot; {{ sum_volume }} / {{ sum_capacity }} hm&amp;sup3; &amp;middot; {% if sum_change &gt; 0 %}+{% endif %}{{ sum_change }} hm&amp;sup3; en la semana&lt;/span&gt;
+      {% else %}
+        &lt;span class=&quot;label label--small&quot;&gt;España {{ national.percent_text }}% &amp;middot; {{ national.volume_text }} / {{ national.capacity_text }} hm&amp;sup3; &amp;middot; {{ national.trend_glyph }} {{ national.change_text }} hm&amp;sup3; en la semana&lt;/span&gt;
+      {% endif %}
+        &lt;span class=&quot;label label--small&quot;&gt;datos: MITECO&lt;/span&gt;
+      &lt;/div&gt;
+    {% endunless %}
   &lt;/div&gt;
 
 {% else %}

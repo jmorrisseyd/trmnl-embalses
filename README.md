@@ -163,8 +163,8 @@ plenty — the source data only changes weekly.
 
 ## The charts
 
-The **Gráfico** field picks a chart to show when a single reservoir is
-selected. `scripts/charts.py` draws both for every reservoir from MITECO's
+The **Gráfico** field picks a chart to show when one or two reservoirs are
+selected — with two, they sit side by side with a chart each. `scripts/charts.py` draws both for every reservoir from MITECO's
 weekly history during the build, as SVG in greys that suit the screen:
 
 | Choice | File | What it shows |
@@ -172,10 +172,15 @@ weekly history during the build, as SVG in greys that suit the screen:
 | Anual | `charts/<id>-anual.svg` | This year week by week against the last two years, the ten-year average, and the ten-year range shaded |
 | Histórico | `charts/<id>-historico.svg` | Monthly means since 1988, with the long-run average |
 
-They sit under the reservoir's name and percentage, scaled to the full width.
+Each also comes in a half-width version, `<id>-anual-2.svg` and
+`<id>-historico-2.svg`, with larger type and no title, for two reservoirs side
+by side: shrinking the full-width chart into half the screen would leave its
+labels too small to read on the OG. All the history charts share one time axis
+starting where MITECO's records do, so two side by side line up, and a
+reservoir with a shorter record shows the gap.
 
 The workflow publishes them with **GitHub Pages** rather than committing them,
-so the repository does not grow by 750 files a week: set Settings → Pages →
+so the repository does not grow by 1,500 files a week: set Settings → Pages →
 Source to **GitHub Actions**. `charts_url` in [`config.json`](config.json)
 says where they are and travels in the payload; leave it out and the views
 simply show no chart.

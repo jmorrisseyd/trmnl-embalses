@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
   # The charts are published with GitHub Pages rather than committed, so the
-  # repository does not grow by 750 files a week.
+  # repository does not grow by 1,500 files a week.
   pages: write
   id-token: write
 
