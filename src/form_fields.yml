@@ -7,13 +7,11 @@
 - keyname: chart
   name: Gráfico
   field_type: select
-  description: Qué gráfico de embalses.net mostrar cuando hay un solo embalse seleccionado. Anual compara con los dos años anteriores y la media de 10 años; Histórico son medias mensuales desde 1960; Entradas son los caudales de entrada por mes. Gráficos de Embalses.net, CC BY 4.0.
-  help_text: Entradas no existe para todos los embalses.
+  description: Qué gráfico mostrar cuando hay un solo embalse seleccionado. Anual compara este año con los dos anteriores y con la media y el rango de los últimos 10 años; Histórico son medias mensuales desde 1988. Dibujados con los datos del MITECO.
   options:
     - Ninguno
     - Anual
     - "Histórico"
-    - Entradas
   default: ninguno
 - keyname: heading
   name: Título

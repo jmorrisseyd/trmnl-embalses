@@ -9,6 +9,10 @@ on:
 
 permissions:
   contents: write
+  # The charts are published with GitHub Pages rather than committed, so the
+  # repository does not grow by 750 files a week.
+  pages: write
+  id-token: write
 
 concurrency:
   group: update-data
@@ -17,6 +21,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
 
@@ -27,7 +34,7 @@ jobs:
       - name: Install mdbtools
         run: sudo apt-get update -qq && sudo apt-get install -y -qq mdbtools
 
-      - name: Build from MITECO's reservoir database
+      - name: Build from MITECO's reservoir database (payload and charts)
         run: python3 scripts/embalses.py build
 
       - name: Rebuild the copy-and-paste page
@@ -44,3 +51,16 @@ jobs:
           git add docs/trmnl.json data/reservoirs.json docs/paste.html
           git commit -m "Update reservoir data ($(date -u +%Y-%m-%d))"
           git push
+
+      - name: Put the payload and paste page beside the charts
+        run: cp docs/trmnl.json docs/paste.html _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publish the charts
+        id: deploy
+        uses: actions/deploy-pages@v4

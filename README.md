@@ -91,7 +91,8 @@ Push this repository to GitHub and enable Actions. The workflow in
 it once by hand first (Actions → Update reservoir data → Run workflow).
 
 Your polling URL is then either of these — the raw URL needs no extra setup, the
-Pages URL needs Settings → Pages → Deploy from branch → `main` / `/docs`:
+Pages URL needs Settings → Pages → Source → **GitHub Actions**, which the charts
+need anyway (see [The charts](#the-charts)):
 
 ```
 https://raw.githubusercontent.com/<user>/<repo>/main/docs/trmnl.json
@@ -162,35 +163,26 @@ plenty — the source data only changes weekly.
 
 ## The charts
 
-The **Gráfico** field picks one of embalses.net's own charts to show when a
-single reservoir is selected. All three come from the same id as everything
-else, so nothing has to be mirrored:
+The **Gráfico** field picks a chart to show when a single reservoir is
+selected. `scripts/charts.py` draws both for every reservoir from MITECO's
+weekly history during the build, as SVG in greys that suit the screen:
 
-| Choice | Source | What it shows |
-|--------|--------|---------------|
-| Anual | `/cache/pantano-<id>.png` | This year against the last two and the ten-year average, weekly |
-| Histórico | `/cache/pantano-<id>-historico.png` | Monthly means back to 1960 |
-| Entradas | `/graficos-entradas/embalse-<id>-entradas.png` | Water entering per month: median, quartiles, record maximum |
+| Choice | File | What it shows |
+|--------|------|---------------|
+| Anual | `charts/<id>-anual.svg` | This year week by week against the last two years, the ten-year average, and the ten-year range shaded |
+| Histórico | `charts/<id>-historico.svg` | Monthly means since 1988, with the long-run average |
 
-Anual and Histórico are 560x250 and sit under the reservoir's name and
-percentage. Entradas is 1120x810 and carries its own title and credit, so it
-takes the whole screen, scaled to width with the statistics table clipped off
-the bottom — the month labels survive, the table would be too small to read.
+They sit under the reservoir's name and percentage, scaled to the full width.
 
-**Entradas does not exist for every reservoir** — roughly four in five have it,
-and the URL redirects rather than 404s when it is missing, so the view will
-simply come up blank. Rules (871) is one without it.
+The workflow publishes them with **GitHub Pages** rather than committing them,
+so the repository does not grow by 750 files a week: set Settings → Pages →
+Source to **GitHub Actions**. `charts_url` in [`config.json`](config.json)
+says where they are and travels in the payload; leave it out and the views
+simply show no chart.
 
-The charts are drawn in colour, and a plain greyscale turns their pale bands
-into heavy dithered hatching, so the template dims each image before boosting
-contrast: that drops bands and gridlines to white while the series stay black.
-A brighter setting looks cleaner but silently loses the green 2024 line, which
-is why the values are what they are. Anual and Histórico are left at their own
-560x250 rather than stretched, so the 1px lines and small labels land on whole
-pixels.
-
-The graphs are published by Embalses.net under CC BY 4.0 — free to use and
-adapt with credit — and the views carry the attribution.
+Until December 2026 these were embalses.net's own images, including a third,
+**Entradas** (monthly inflows). MITECO publishes no inflow figures, so that
+choice now shows the annual chart.
 
 ## Previewing without trmnlp
 
@@ -252,7 +244,7 @@ embalses.net showed where a reservoir's capacity has changed.
 Until December 2026 the figures were scraped from
 [embalses.net](https://www.embalses.net), which compiles the same bulletin and
 began refusing automated requests then. Provinces and rivers in
-`data/reservoirs.json` come from that site, as do the optional charts below.
+`data/reservoirs.json` come from that site.
 
 ## Licence
 

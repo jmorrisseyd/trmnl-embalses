@@ -90,13 +90,11 @@
 - keyname: chart
   name: Gráfico
   field_type: select
-  description: Qué gráfico de embalses.net mostrar cuando hay un solo embalse seleccionado. Anual compara con los dos años anteriores y la media de 10 años; Histórico son medias mensuales desde 1960; Entradas son los caudales de entrada por mes. Gráficos de Embalses.net, CC BY 4.0.
-  help_text: Entradas no existe para todos los embalses.
+  description: Qué gráfico mostrar cuando hay un solo embalse seleccionado. Anual compara este año con los dos anteriores y con la media y el rango de los últimos 10 años; Histórico son medias mensuales desde 1988. Dibujados con los datos del MITECO.
   options:
     - Ninguno
     - Anual
     - &quot;Histórico&quot;
-    - Entradas
   default: ninguno
 - keyname: heading
   name: Título
@@ -137,12 +135,14 @@
 {% comment %} Which chart, if any. Matched on a fragment short enough to survive
    either form TRMNL may hand over — &quot;Histórico&quot; keeps its accent, so &quot;histor&quot;
    would not match it. &quot;si&quot; is what the earlier yes/no version of this field
-   stored, kept working so an older plugin does not go blank. {% endcomment %}
+   stored, kept working so an older plugin does not go blank. &quot;Entradas&quot; was the
+   embalses.net inflow chart, which MITECO&#x27;s data cannot redraw, so it shows the
+   annual one. No charts_url in the payload means no charts. {% endcomment %}
 {% assign chart_field = trmnl.plugin_settings.custom_fields_values.chart | default: &quot;ninguno&quot; | downcase %}
 {% assign chart_kind = &quot;&quot; %}
-{% if chart_field contains &quot;anual&quot; or chart_field == &quot;si&quot; or chart_field == &quot;sí&quot; %}{% assign chart_kind = &quot;anual&quot; %}
-{% elsif chart_field contains &quot;hist&quot; %}{% assign chart_kind = &quot;historico&quot; %}
-{% elsif chart_field contains &quot;entrada&quot; %}{% assign chart_kind = &quot;entradas&quot; %}{% endif %}
+{% if chart_field contains &quot;anual&quot; or chart_field contains &quot;entrada&quot; or chart_field == &quot;si&quot; or chart_field == &quot;sí&quot; %}{% assign chart_kind = &quot;anual&quot; %}
+{% elsif chart_field contains &quot;hist&quot; %}{% assign chart_kind = &quot;historico&quot; %}{% endif %}
+{% if charts_url == blank %}{% assign chart_kind = &quot;&quot; %}{% endif %}
 {% assign selection = trmnl.plugin_settings.custom_fields_values.reservoir_ids | default: default_ids %}
 {% assign wanted = selection | split: &quot;,&quot; %}
 {% assign list = &quot;&quot; | split: &quot;,&quot; %}
@@ -163,39 +163,15 @@
      of floating in it. */
   .emb-tall .track { height: 58px; }
 
-  /* The inflow chart is 1120x810: scaled to 760 wide it is 550 tall, and 407 of
-     those are the plot and its month labels — the rest is a statistics table
-     too small to read here, so the wrapper clips it. */
-  .emb-crop { flex: none; width: 760px; height: 407px; overflow: hidden; }
-  .emb-crop__img { display: block; width: 760px; height: 550px;
-                   filter: grayscale(1) brightness(0.8) contrast(4); }
-
-  /* embalses.net draws its chart in colour, and a straight greyscale leaves the
-     pale min/max band as heavy dithered hatching. Dimming before a contrast
-     boost drops that band and the gridlines to white while all four series stay
-     black — including the green 2024 line, which a brighter setting loses
-     entirely. Left at its own 560x250 so the 1px lines and small labels land on
-     whole pixels rather than being resampled. */
-  .emb-chart { display: block; margin: 0 auto; flex: none; width: 560px; height: 250px;
-               filter: grayscale(1) brightness(0.8) contrast(4); }
+  /* The charts are SVG drawn in greys by scripts/charts.py at 760x300, so they
+     scale to the full width without blurring. */
+  .emb-chart { display: block; flex: none; width: 100%; height: auto; }
 &lt;/style&gt;
 
 {% if shown == 0 %}
   &lt;div class=&quot;layout layout--col layout--center&quot; style=&quot;text-align: center;&quot;&gt;
     &lt;div class=&quot;title&quot;&gt;Ningún embalse seleccionado&lt;/div&gt;
     &lt;div class=&quot;description&quot;&gt;Pon los ids de los embalses en el campo &quot;Embalses&quot; del plugin, separados por comas&lt;/div&gt;
-  &lt;/div&gt;
-
-{% elsif shown == 1 and chart_kind == &quot;entradas&quot; %}
-  {% assign r = list[0] %}
-  {% comment %} The inflow chart is 1120x810 and carries its own title and
-     credit, so it gets the whole screen: the wrapper scales it to width and
-     clips the statistics table off the bottom, keeping the month labels. {% endcomment %}
-  &lt;div class=&quot;layout layout--col layout--center&quot;&gt;
-    &lt;div class=&quot;emb-crop&quot;&gt;
-      &lt;img class=&quot;emb-crop__img&quot; src=&quot;https://www.embalses.net/graficos-entradas/embalse-{{ r.id }}-entradas.png&quot;
-           alt=&quot;Entradas mensuales del embalse {{ r.n }}&quot; /&gt;
-    &lt;/div&gt;
   &lt;/div&gt;
 
 {% elsif shown == 1 and chart_kind != &quot;&quot; %}
@@ -210,16 +186,15 @@
     &lt;/div&gt;
 
     {% comment %} Annual shows this year against the last two and the ten-year
-       average — what the stat tiles say in the plain view, so those go.
-       Histórico is monthly means back to 1960. Both are 560x250.
-       Graphs by Embalses.net, CC BY 4.0. {% endcomment %}
-    {% if chart_kind == &quot;historico&quot; %}{% assign chart_file = &quot;-historico&quot; %}{% else %}{% assign chart_file = &quot;&quot; %}{% endif %}
-    &lt;img class=&quot;emb-chart&quot; src=&quot;https://www.embalses.net/cache/pantano-{{ r.id }}{{ chart_file }}.png&quot;
+       average and range — what the stat tiles say in the plain view, so those
+       go. Histórico is monthly means since 1988. Both are drawn from MITECO&#x27;s
+       data by scripts/charts.py and published with GitHub Pages. {% endcomment %}
+    &lt;img class=&quot;emb-chart&quot; src=&quot;{{ charts_url }}{{ r.id }}-{{ chart_kind }}.svg&quot;
          alt=&quot;Gráfico del embalse {{ r.n }}&quot; /&gt;
 
     &lt;div class=&quot;flex flex--row flex--between flex--bottom&quot; style=&quot;border-top: 2px solid black; padding-top: 6px;&quot;&gt;
       &lt;span class=&quot;label label--small&quot;&gt;Semana {% if r.d &gt; 0 %}▲ +{% elsif r.d &lt; 0 %}▼ {% else %}▬ {% endif %}{{ r.d }} hm&amp;sup3; &amp;middot; España {{ national.percent_text }}%&lt;/span&gt;
-      &lt;span class=&quot;label label--small&quot;&gt;gráfico: embalses.net CC BY 4.0&lt;/span&gt;
+      &lt;span class=&quot;label label--small&quot;&gt;datos: MITECO&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
@@ -614,7 +589,7 @@
 
 
   <footer>
-    Data from MITECO's <a href="https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/boletin-hidrologico.html">Boletín Hidrológico</a>; graphs from <a href="https://www.embalses.net">Embalses.net</a> (CC BY 4.0).
+    Data from MITECO's <a href="https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/boletin-hidrologico.html">Boletín Hidrológico</a>, which the charts are drawn from too.
     Repository: <a href="https://github.com/jmorrisseyd/trmnl-embalses">jmorrisseyd/trmnl-embalses</a>.
   </footer>
 </main>

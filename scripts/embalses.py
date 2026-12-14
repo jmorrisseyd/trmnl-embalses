@@ -44,6 +44,8 @@ import urllib.request
 import zipfile
 from datetime import date, datetime, timedelta, timezone
 
+import charts
+
 SOURCE_PAGE = ("https://www.miteco.gob.es/es/agua/temas/"
                "evaluacion-de-los-recursos-hidricos/boletin-hidrologico.html")
 DATABASE_URL = ("https://www.miteco.gob.es/content/dam/miteco/es/agua/temas/"
@@ -371,6 +373,12 @@ def command_build(args):
         reservoirs.append(record)
     reservoirs.sort(key=lambda r: fold(r["n"]))
 
+    if args.charts:
+        written = charts.write_charts(
+            {known[key]["id"]: points for key, points in current.items()},
+            latest, args.charts)
+        print(f"Drew {written} charts into {args.charts}", file=sys.stderr)
+
     national_change = totals["volume"] - totals["previous"]
     national = {
         "percent_text": format_number(100.0 * totals["volume"] / totals["capacity"], 1, locale),
@@ -393,6 +401,10 @@ def command_build(args):
         "reservoirs": reservoirs,
         "national": national,
     }
+    # Where the workflow publishes the charts (GitHub Pages); the full view
+    # appends "<id>-anual.svg" or "<id>-historico.svg".
+    if config.get("charts_url"):
+        payload["charts_url"] = config["charts_url"]
 
     # MITECO publishes once a week, so most daily runs produce the same figures
     # with a fresh timestamp. Keep the old timestamp then, and the Action has
@@ -456,6 +468,8 @@ def main(argv=None):
     build.add_argument("--config", default=os.path.join(ROOT, "config.json"))
     build.add_argument("--source", help="a local BD-Embalses .zip or .mdb, "
                                         "instead of downloading it")
+    build.add_argument("--charts", default=os.path.join(ROOT, "_site", "charts"),
+                       help="folder to draw the SVG charts into ('' to skip)")
     build.add_argument("--force-write", action="store_true",
                        help="publish even if the reservoir count has collapsed")
     build.set_defaults(func=command_build)
