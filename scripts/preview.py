@@ -6,6 +6,7 @@ by the GitHub Action, and TRMNL itself never runs it.
 
     python3 scripts/preview.py                     # all reservoirs in the payload
     python3 scripts/preview.py --limit 1           # what a single reservoir looks like
+    python3 scripts/preview.py --device x          # on a TRMNL X instead of the OG
 """
 
 import argparse
@@ -18,6 +19,14 @@ try:
     from liquid import Environment
 except ImportError:  # pragma: no cover - a helpful message beats a traceback
     sys.exit("preview.py needs python-liquid:  pip install python-liquid")
+
+# Each device's screen and the classes TRMNL puts on it. The X's CSS lays the
+# screen out at its full 1872x1404 and scales type and spacing up 1.8 times,
+# so that is the size to preview it at (zoom the page out to see it whole).
+DEVICES = {
+    "og": (800, 480, "screen--og screen--md screen--1bit"),
+    "x": (1872, 1404, "screen--v2 screen--lg screen--4bit"),
+}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Half and quadrant views only get their size inside a mashup grid, the same
@@ -66,7 +75,7 @@ FRAME = """<!DOCTYPE html>
   <style>body {{ margin: 0; }}</style>
 </head>
 <body class="environment trmnl">
-  <div class="screen screen--og screen--1bit">{open}<div class="view view--{view}">{body}</div>{close}</div>
+  <div class="screen {screen}">{open}<div class="view view--{view}">{body}</div>{close}</div>
 </body>
 </html>
 """
@@ -74,7 +83,7 @@ FRAME = """<!DOCTYPE html>
 CASE = """
     <div class="preview__case">
       <div>{name}</div>
-      <iframe width="800" height="480" srcdoc="{frame}"></iframe>
+      <iframe width="{width}" height="{height}" srcdoc="{frame}"></iframe>
     </div>
 """
 
@@ -87,7 +96,10 @@ def main():
     parser.add_argument("--limit", type=int, help="only render the first N of the selection")
     parser.add_argument("--footer", default="españa", help="footer field: españa, conjunto or ninguno")
     parser.add_argument("--heading", default="Embalses", help="heading field")
-    parser.add_argument("--chart", default="no", help="chart field: si or no")
+    parser.add_argument("--chart", default="ninguno",
+                        help="chart field: ninguno, anual or historico")
+    parser.add_argument("--device", default="og", choices=sorted(DEVICES),
+                        help="the screen to render for")
     args = parser.parse_args()
 
     with open(args.data, encoding="utf-8") as fh:
@@ -105,18 +117,22 @@ def main():
         "chart": args.chart,
     }}}
 
+    width, height, screen = DEVICES[args.device]
     env = Environment()
     cases = []
     for view, mashup in VIEWS:
         with open(os.path.join(ROOT, "src", f"{view}.liquid"), encoding="utf-8") as fh:
             template = env.from_string(fh.read())
         frame = FRAME.format(
+            screen=screen,
             view=view,
             open=f'<div class="mashup {mashup}">' if mashup else "",
             close="</div>" if mashup else "",
             body=template.render(**data),
         )
         cases.append(CASE.format(
+            width=width,
+            height=height,
             name=f"{view} — {len(selection)} reservoir(s): {','.join(selection)} | footer={args.footer}",
             frame=html.escape(frame, quote=True),
         ))

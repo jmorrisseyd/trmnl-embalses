@@ -370,11 +370,14 @@ def command_build(args):
             record["ly"] = round(last_year, 1)
         if average is not None:
             record["a"] = round(average, 1)
+        # First year on record: two history charts side by side start at the
+        # later of the pair's, and charts.py draws a version from each.
+        record["h"] = min(points).year
         reservoirs.append(record)
     reservoirs.sort(key=lambda r: fold(r["n"]))
 
     if args.charts:
-        written = charts.write_charts(
+        written, _ = charts.write_charts(
             {known[key]["id"]: points for key, points in current.items()},
             latest, args.charts)
         print(f"Drew {written} charts into {args.charts}", file=sys.stderr)

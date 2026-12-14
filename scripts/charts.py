@@ -10,9 +10,14 @@ Each comes in two sizes, because type that reads well across the whole screen
 is unreadable once the chart is shrunk into half of it:
 
     <id>-anual.svg,   <id>-historico.svg     760x300, one reservoir on screen
+    <id>-anual-2-lg.svg, ...-historico-2-lg  560x540, the same for the TRMNL X,
+                                             which has the height to spare
     <id>-anual-2.svg, <id>-historico-2.svg   560x340, two side by side: larger
-                                             type, and no title, since the
-                                             column above names the reservoir
+                                             type, no title (the column above
+                                             names the reservoir), and the
+                                             annual one simplified to this year
+                                             against the ten-year average and
+                                             range, without the two past years
 
 The workflow publishes them with GitHub Pages; the full view loads them as
 <img>. Text is drawn in the SVG itself in a generic sans-serif, because an
@@ -32,11 +37,12 @@ FONT = "font-family='Helvetica, Arial, sans-serif'"
 class Canvas:
     """One chart size: its dimensions, margins and type size."""
 
-    def __init__(self, width, height, left, right, top, bottom, font, title):
+    def __init__(self, width, height, left, right, top, bottom, font, title, simple=False):
         self.width, self.height = width, height
         self.left, self.right, self.top, self.bottom = left, right, top, bottom
         self.font = font
-        self.title = title  # whether to draw a title at top left
+        self.title = title    # whether to draw a title at top left
+        self.simple = simple  # leave the two past years off the annual chart
 
     def x(self, fraction):
         return self.left + fraction * (self.width - self.left - self.right)
@@ -90,15 +96,22 @@ class Canvas:
         for label, stroke in reversed(entries):
             # Sample line, a gap, then the text at roughly 0.57em a character.
             x -= 30 + round(0.57 * self.font * len(label))
-            out.append(f"<line x1='{x}' x2='{x + 24}' y1='{baseline - self.font / 3:.1f}' "
-                       f"y2='{baseline - self.font / 3:.1f}' {stroke}/>")
+            mid = baseline - self.font / 3
+            if stroke == "band":  # a swatch of the shaded range
+                out.append(f"<rect x='{x}' y='{mid - 7:.1f}' width='24' height='14' fill='#d0d0d0'/>")
+            else:
+                out.append(f"<line x1='{x}' x2='{x + 24}' y1='{mid:.1f}' y2='{mid:.1f}' {stroke}/>")
             out.append(self.text(x + 30, baseline, label))
             x -= 18
         return out
 
 
 FULL = Canvas(760, 300, left=46, right=12, top=34, bottom=28, font=15, title=True)
-HALF = Canvas(560, 340, left=64, right=10, top=40, bottom=34, font=20, title=False)
+HALF = Canvas(560, 340, left=64, right=10, top=40, bottom=34, font=20, title=False,
+              simple=True)
+# The X has room for half-width charts nearly as tall as they are wide.
+HALF_TALL = Canvas(560, 540, left=64, right=10, top=40, bottom=34, font=20, title=False,
+                   simple=True)
 
 
 def _percent(points, when, tolerance=4):
@@ -157,11 +170,16 @@ def annual_svg(points, latest, canvas=FULL):
         ("Media 10 años", "stroke='#606060' stroke-width='3'", average),
         (str(year), "stroke='#000' stroke-width='5'", year_line(0, until=latest)),
     ]
+    if c.simple:
+        styles = styles[2:]
     for _, stroke, pairs in styles:
         path = c.path(pairs)
         if path:
             out.append(f"<path d='{path}' fill='none' {stroke} stroke-linejoin='round'/>")
-    out += c.legend([(label, stroke) for label, stroke, _ in styles[::-1]])
+    entries = [(label, stroke) for label, stroke, _ in styles[::-1]]
+    if c.simple and low:
+        entries.append(("Rango 10 años", "band"))
+    out += c.legend(entries)
     out.append("</svg>")
     return "\n".join(out)
 
@@ -169,9 +187,9 @@ def annual_svg(points, latest, canvas=FULL):
 def historic_svg(points, canvas=FULL, start=None):
     """Monthly mean % full across every year MITECO has.
 
-    `start` is the (year, month) the axis begins at. Every chart is given the
-    same one — where MITECO's records begin — so two side by side share a time
-    axis, and a reservoir with a shorter record shows the gap honestly.
+    `start`, a year, cuts the chart to begin that January. Two reservoirs side
+    by side are both drawn from the later of their first years, so their time
+    axes line up without one starting on an empty stretch.
     """
     months = {}
     for when, (capacity, volume) in points.items():
@@ -179,9 +197,13 @@ def historic_svg(points, canvas=FULL, start=None):
             months.setdefault((when.year, when.month), []).append(100.0 * volume / capacity)
     if not months:
         return None
+    if start:
+        months = {k: v for k, v in months.items() if k[0] >= start}
+        if not months:
+            return None
     keys = sorted(months)
-    since = keys[0][0]
-    first, last = min(keys[0], start or keys[0]), keys[-1]
+    first, last = ((start, 1) if start else keys[0]), keys[-1]
+    since = first[0]
     span = (last[0] - first[0]) * 12 + last[1] - first[1] or 1
 
     def fraction(key):
@@ -227,18 +249,33 @@ def historic_svg(points, canvas=FULL, start=None):
 
 def write_charts(series_by_id, latest, outdir):
     """Write every chart, in both sizes, for every reservoir; returns how many."""
+    """Write every chart, in every size, for every reservoir.
+
+    The half-width history charts are also drawn from each later year in which
+    some other reservoir's record begins, as <id>-historico-2-<year>.svg (and
+    -2-lg-<year>), so the template can start a pair at the later first year.
+
+    Returns (files written, {id: first year on record}).
+    """
     os.makedirs(outdir, exist_ok=True)
-    start = min(((w.year, w.month) for points in series_by_id.values() for w in points),
-                default=None)
+    firsts = {rid: min(w.year for w in points) for rid, points in series_by_id.items() if points}
+    years = sorted(set(firsts.values()))
     written = 0
-    for reservoir_id, points in series_by_id.items():
-        for suffix, canvas in (("", FULL), ("-2", HALF)):
-            for name, svg in (("anual", annual_svg(points, latest, canvas)),
-                              ("historico", historic_svg(points, canvas, start))):
-                if not svg:
-                    continue
-                with open(os.path.join(outdir, f"{reservoir_id}-{name}{suffix}.svg"), "w",
-                          encoding="utf-8") as fh:
-                    fh.write(svg)
-                written += 1
-    return written
+
+    def save(name, svg):
+        nonlocal written
+        if svg:
+            with open(os.path.join(outdir, name), "w", encoding="utf-8") as fh:
+                fh.write(svg)
+            written += 1
+
+    for rid, points in series_by_id.items():
+        save(f"{rid}-anual.svg", annual_svg(points, latest, FULL))
+        save(f"{rid}-historico.svg", historic_svg(points, FULL))
+        for suffix, canvas in (("-2", HALF), ("-2-lg", HALF_TALL)):
+            save(f"{rid}-anual{suffix}.svg", annual_svg(points, latest, canvas))
+            save(f"{rid}-historico{suffix}.svg", historic_svg(points, canvas))
+            for year in years:
+                if year > firsts.get(rid, year):
+                    save(f"{rid}-historico{suffix}-{year}.svg", historic_svg(points, canvas, year))
+    return written, firsts

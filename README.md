@@ -172,15 +172,29 @@ weekly history during the build, as SVG in greys that suit the screen:
 | Anual | `charts/<id>-anual.svg` | This year week by week against the last two years, the ten-year average, and the ten-year range shaded |
 | Histórico | `charts/<id>-historico.svg` | Monthly means since 1988, with the long-run average |
 
-Each also comes in a half-width version, `<id>-anual-2.svg` and
-`<id>-historico-2.svg`, with larger type and no title, for two reservoirs side
-by side: shrinking the full-width chart into half the screen would leave its
-labels too small to read on the OG. All the history charts share one time axis
-starting where MITECO's records do, so two side by side line up, and a
-reservoir with a shorter record shows the gap.
+With two reservoirs selected the charts sit side by side in half-width
+versions with larger type and no title (shrinking the full-width ones would
+leave their labels unreadable on the OG). The annual one is simplified there to
+this year, the ten-year average and the ten-year range, without the two past
+years:
+
+| File | Used on |
+|------|---------|
+| `<id>-anual-2.svg`, `<id>-historico-2.svg` | the OG, 560x340 |
+| `<id>-anual-2-lg.svg`, `<id>-historico-2-lg.svg` | the TRMNL X, 560x540, which has the height to spare |
+
+The template picks between the two with a width media query (the X renders
+1872px wide, the OG 800px).
+
+Two history charts side by side both start at the later of the pair's first
+years on record (`h` in the payload), so their time axes line up. The charts
+are drawn ahead of time without knowing the pairing, so every half-width
+history chart is also drawn from each later year in which some reservoir's
+record begins: `<id>-historico-2-<year>.svg` and `-2-lg-<year>.svg`. That is
+most of the roughly 12,700 files (110 MB) the build draws.
 
 The workflow publishes them with **GitHub Pages** rather than committing them,
-so the repository does not grow by 1,500 files a week: set Settings → Pages →
+so the repository does not grow by thousands of files a week: set Settings → Pages →
 Source to **GitHub Actions**. `charts_url` in [`config.json`](config.json)
 says where they are and travels in the payload; leave it out and the views
 simply show no chart.
@@ -199,6 +213,8 @@ stylesheet:
 pip install python-liquid
 python3 scripts/preview.py            # every reservoir in the payload
 python3 scripts/preview.py --limit 1  # the single-reservoir layouts
+python3 scripts/preview.py --ids 871,883 --chart anual --device x
+                                      # two reservoirs with charts, on a TRMNL X
 open preview.html
 ```
 
@@ -207,7 +223,7 @@ open preview.html
 TRMNL rejects a polling payload over 100 kB, and this one carries every
 reservoir so the form field can name any of them. Repeating long key names 375
 times cost more than all the values put together, so entries are short keys
-holding plain numbers and the templates do the formatting. That is 45 kB:
+holding plain numbers and the templates do the formatting. That is 48 kB:
 
 ```json
 {
@@ -216,7 +232,8 @@ holding plain numbers and the templates do the formatting. That is 45 kB:
   "default_ids": "795,830,816,799",
   "reservoirs": [
     {"id": "871", "n": "Rules", "b": "Med. Andaluza", "pv": "Granada",
-     "r": "Guadalfeo", "v": 96, "c": 111, "d": -2, "p": 86.5, "ly": 72.1, "a": 68.5}
+     "r": "Guadalfeo", "v": 96, "c": 111, "d": -2, "p": 86.5, "ly": 72.1, "a": 68.5,
+     "h": 2010}
   ],
   "national": { "...": "formatted strings for all of Spain" }
 }
@@ -229,7 +246,7 @@ holding plain numbers and the templates do the formatting. That is 45 kB:
 | `b` | basin | `d` | hm³ change this week |
 | `pv` | province | `p` | % full |
 | `r` | river | `ly` | % the same week last year |
-| | | `a` | % ten-year average for this week |
+| `h` | first year on record | `a` | % ten-year average for this week |
 
 `national` is a single object, so it keeps its pre-formatted strings — it is
 where the thousands separators actually matter (35.073 hm³). Per-reservoir

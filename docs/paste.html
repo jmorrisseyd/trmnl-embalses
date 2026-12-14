@@ -167,6 +167,9 @@
   /* The charts are SVG drawn in greys by scripts/charts.py at 760x300, so they
      scale to the full width without blurring. */
   .emb-chart { display: block; flex: none; width: 100%; height: auto; }
+  /* The X renders 1872px wide, the OG 800px: wide screens get the taller chart. */
+  .emb-only-lg { display: none; }
+  @media (min-width: 1200px) { .emb-only-md { display: none; } .emb-only-lg { display: block; } }
 &lt;/style&gt;
 
 {% if shown == 0 %}
@@ -259,7 +262,14 @@
      same 0–100% scale, so the fills compare directly. {% endcomment %}
   &lt;div class=&quot;layout layout--col gap--distribute&quot;&gt;
     &lt;div class=&quot;grid grid--cols-2&quot; style=&quot;gap: 28px;&quot;&gt;
+      {% comment %} History charts start at the later of the two first years on
+         record, so both time axes match; the earlier one loads the version of
+         its chart drawn from that year. {% endcomment %}
+      {% assign pair_start = 0 %}
+      {% for r in list %}{% if r.h and r.h &gt; pair_start %}{% assign pair_start = r.h %}{% endif %}{% endfor %}
       {% for r in list %}
+        {% assign chart_from = &quot;&quot; %}
+        {% if chart_kind == &quot;historico&quot; and r.h and r.h &lt; pair_start %}{% assign chart_from = pair_start | prepend: &quot;-&quot; %}{% endif %}
         &lt;div class=&quot;col flex flex--col flex--left gap--small&quot;&gt;
           &lt;div class=&quot;flex flex--row flex--between flex--bottom&quot; style=&quot;width: 100%;&quot;&gt;
             &lt;div class=&quot;flex flex--col flex--left gap--none&quot;&gt;
@@ -268,7 +278,11 @@
             &lt;/div&gt;
             &lt;span class=&quot;value value--small value--tnums&quot;&gt;{{ r.p | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%&lt;/span&gt;
           &lt;/div&gt;
-          &lt;img class=&quot;emb-chart&quot; src=&quot;{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2.svg&quot;
+          {% comment %} The X has the height for a taller chart;
+             only the width tells the two apart, so a media query picks. {% endcomment %}
+          &lt;img class=&quot;emb-chart emb-only-md&quot; src=&quot;{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2{{ chart_from }}.svg&quot;
+               alt=&quot;Gráfico del embalse {{ r.n }}&quot; /&gt;
+          &lt;img class=&quot;emb-chart emb-only-lg&quot; src=&quot;{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2-lg{{ chart_from }}.svg&quot;
                alt=&quot;Gráfico del embalse {{ r.n }}&quot; /&gt;
           &lt;span class=&quot;label label--small&quot;&gt;Semana {% if r.d &gt; 0 %}▲ +{% elsif r.d &lt; 0 %}▼ {% else %}▬ {% endif %}{{ r.d }} hm&amp;sup3; &amp;middot; {{ last_year_label | default: &quot;Año pasado&quot; }} {% if r.ly %}{{ r.ly | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%{% else %}—{% endif %} &amp;middot; Media {% if r.a %}{{ r.a | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%{% else %}—{% endif %}&lt;/span&gt;
         &lt;/div&gt;

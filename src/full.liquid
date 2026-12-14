@@ -44,6 +44,9 @@
   /* The charts are SVG drawn in greys by scripts/charts.py at 760x300, so they
      scale to the full width without blurring. */
   .emb-chart { display: block; flex: none; width: 100%; height: auto; }
+  /* The X renders 1872px wide, the OG 800px: wide screens get the taller chart. */
+  .emb-only-lg { display: none; }
+  @media (min-width: 1200px) { .emb-only-md { display: none; } .emb-only-lg { display: block; } }
 </style>
 
 {% if shown == 0 %}
@@ -136,7 +139,14 @@
      same 0–100% scale, so the fills compare directly. {% endcomment %}
   <div class="layout layout--col gap--distribute">
     <div class="grid grid--cols-2" style="gap: 28px;">
+      {% comment %} History charts start at the later of the two first years on
+         record, so both time axes match; the earlier one loads the version of
+         its chart drawn from that year. {% endcomment %}
+      {% assign pair_start = 0 %}
+      {% for r in list %}{% if r.h and r.h > pair_start %}{% assign pair_start = r.h %}{% endif %}{% endfor %}
       {% for r in list %}
+        {% assign chart_from = "" %}
+        {% if chart_kind == "historico" and r.h and r.h < pair_start %}{% assign chart_from = pair_start | prepend: "-" %}{% endif %}
         <div class="col flex flex--col flex--left gap--small">
           <div class="flex flex--row flex--between flex--bottom" style="width: 100%;">
             <div class="flex flex--col flex--left gap--none">
@@ -145,7 +155,11 @@
             </div>
             <span class="value value--small value--tnums">{{ r.p | round: 1 | replace: ".", "," }}%</span>
           </div>
-          <img class="emb-chart" src="{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2.svg"
+          {% comment %} The X has the height for a taller chart;
+             only the width tells the two apart, so a media query picks. {% endcomment %}
+          <img class="emb-chart emb-only-md" src="{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2{{ chart_from }}.svg"
+               alt="Gráfico del embalse {{ r.n }}" />
+          <img class="emb-chart emb-only-lg" src="{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2-lg{{ chart_from }}.svg"
                alt="Gráfico del embalse {{ r.n }}" />
           <span class="label label--small">Semana {% if r.d > 0 %}▲ +{% elsif r.d < 0 %}▼ {% else %}▬ {% endif %}{{ r.d }} hm&sup3; &middot; {{ last_year_label | default: "Año pasado" }} {% if r.ly %}{{ r.ly | round: 1 | replace: ".", "," }}%{% else %}—{% endif %} &middot; Media {% if r.a %}{{ r.a | round: 1 | replace: ".", "," }}%{% else %}—{% endif %}</span>
         </div>
