@@ -28,6 +28,7 @@ reservoir MITECO adds later gets a new id there automatically.
 
 import argparse
 import csv
+import hashlib
 import http.client
 import io
 import json
@@ -320,6 +321,34 @@ def command_search(args):
 #   v   hm3 stored   c   hm3 total   d  hm3 change this week
 #   p   % full       ly  % same week last year     a  % ten-year average
 
+def command_fetch(args):
+    """Download the database and say whether it differs from the last build.
+
+    MITECO updates the archive about once a week, but the workflow runs daily.
+    Comparing a SHA-256 of the archive with the one recorded after the last
+    successful build lets the other six days stop here, before installing
+    mdbtools, reading 222 MB and redrawing every chart.
+    """
+    blob = download(DATABASE_URL)
+    with open(args.save, "wb") as fh:
+        fh.write(blob)
+    digest = hashlib.sha256(blob).hexdigest()
+    try:
+        with open(args.stamp, encoding="utf-8") as fh:
+            previous = fh.read().strip()
+    except FileNotFoundError:
+        previous = ""
+    changed = digest != previous
+    print(f"Fetched {len(blob) // 1024} kB, sha256 {digest[:12]}: "
+          f"{'new since the last build' if changed else 'same as the last build'}",
+          file=sys.stderr)
+    # Steps after this one read these through ${{ steps.<id>.outputs }}.
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+            fh.write(f"changed={'true' if changed else 'false'}\nsha256={digest}\n")
+    return 0
+
+
 def command_build(args):
     with open(args.config, encoding="utf-8") as fh:
         config = json.load(fh)
@@ -466,6 +495,13 @@ def main(argv=None):
     search = subparsers.add_parser("search", help="find a reservoir id by name")
     search.add_argument("term", nargs="*", help="part of the reservoir name")
     search.set_defaults(func=command_search)
+
+    fetch = subparsers.add_parser("fetch", help="download the database and compare it "
+                                                "with the one last built from")
+    fetch.add_argument("--save", required=True, help="where to save the .zip")
+    fetch.add_argument("--stamp", default=os.path.join(ROOT, "data", "source.sha256"),
+                       help="file holding the SHA-256 of the last archive built from")
+    fetch.set_defaults(func=command_fetch)
 
     build = subparsers.add_parser("build", help="write the TRMNL JSON payload")
     build.add_argument("--config", default=os.path.join(ROOT, "config.json"))

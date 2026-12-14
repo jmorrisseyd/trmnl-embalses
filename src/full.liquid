@@ -44,9 +44,7 @@
   /* The charts are SVG drawn in greys by scripts/charts.py at 760x300, so they
      scale to the full width without blurring. */
   .emb-chart { display: block; flex: none; width: 100%; height: auto; }
-  /* The X renders 1872px wide, the OG 800px: wide screens get the taller chart. */
-  .emb-only-lg { display: none; }
-  @media (min-width: 1200px) { .emb-only-md { display: none; } .emb-only-lg { display: block; } }
+  .emb-pic { display: block; flex: none; width: 100%; }
 </style>
 
 {% if shown == 0 %}
@@ -155,12 +153,15 @@
             </div>
             <span class="value value--small value--tnums">{{ r.p | round: 1 | replace: ".", "," }}%</span>
           </div>
-          {% comment %} The X has the height for a taller chart;
-             only the width tells the two apart, so a media query picks. {% endcomment %}
-          <img class="emb-chart emb-only-md" src="{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2{{ chart_from }}.svg"
-               alt="Gráfico del embalse {{ r.n }}" />
-          <img class="emb-chart emb-only-lg" src="{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2-lg{{ chart_from }}.svg"
-               alt="Gráfico del embalse {{ r.n }}" />
+          {% comment %} The X renders 1872px wide and has the height for a taller
+             chart; the OG renders 800px wide. A <picture> source lets each
+             screen download only the chart it shows (an image hidden with CSS
+             is still downloaded). {% endcomment %}
+          <picture class="emb-pic">
+            <source media="(min-width: 1200px)" srcset="{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2-lg{{ chart_from }}.svg" />
+            <img class="emb-chart" src="{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2{{ chart_from }}.svg"
+                 alt="Gráfico del embalse {{ r.n }}" />
+          </picture>
           <span class="label label--small">Semana {% if r.d > 0 %}▲ +{% elsif r.d < 0 %}▼ {% else %}▬ {% endif %}{{ r.d }} hm&sup3; &middot; {{ last_year_label | default: "Año pasado" }} {% if r.ly %}{{ r.ly | round: 1 | replace: ".", "," }}%{% else %}—{% endif %} &middot; Media {% if r.a %}{{ r.a | round: 1 | replace: ".", "," }}%{% else %}—{% endif %}</span>
         </div>
       {% endfor %}

@@ -90,6 +90,12 @@ Push this repository to GitHub and enable Actions. The workflow in
 06:20 UTC, and commits `docs/trmnl.json` only when the figures have moved. Run
 it once by hand first (Actions → Update reservoir data → Run workflow).
 
+MITECO updates its archive about once a week, so a scheduled run first downloads
+it (`embalses.py fetch`) and compares its SHA-256 with `data/source.sha256`,
+recorded after the last successful build. When they match it stops there: no
+mdbtools, no rebuild, no republishing the charts. A manual run always rebuilds,
+which is what you want after changing the scripts or templates.
+
 Your polling URL is then either of these — the raw URL needs no extra setup, the
 Pages URL needs Settings → Pages → Source → **GitHub Actions**, which the charts
 need anyway (see [The charts](#the-charts)):
@@ -183,8 +189,10 @@ years:
 | `<id>-anual-2.svg`, `<id>-historico-2.svg` | the OG, 560x340 |
 | `<id>-anual-2-lg.svg`, `<id>-historico-2-lg.svg` | the TRMNL X, 560x680, tall enough to fill its screen |
 
-The template picks between the two with a width media query (the X renders
-1872px wide, the OG 800px).
+The template picks between the two with a `<picture>` element whose source
+has a width media query (the X renders 1872px wide, the OG 800px), so each
+screen downloads only the chart it shows; an image hidden with CSS would still
+be downloaded.
 
 Two history charts side by side both start at the later of the pair's first
 years on record (`h` in the payload), so their time axes line up. The charts

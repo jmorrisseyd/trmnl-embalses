@@ -3,7 +3,8 @@ name: Update reservoir data
 on:
   schedule:
     # MITECO publishes its weekly bulletin database on no fixed day, so
-    # check once a day and commit only when the figures actually change.
+    # check once a day. A scheduled run stops after the download when the
+    # archive is the one last built from; a manual run always rebuilds.
     - cron: "20 6 * * *"
   workflow_dispatch:
 
@@ -31,36 +32,52 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Download MITECO's database and compare it with the last build
+        id: fetch
+        run: python3 scripts/embalses.py fetch --save "$RUNNER_TEMP/BD-Embalses.zip"
+
       - name: Install mdbtools
+        if: steps.fetch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq mdbtools
 
       - name: Build from MITECO's reservoir database (payload and charts)
-        run: python3 scripts/embalses.py build
+        if: steps.fetch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          python3 scripts/embalses.py build --source "$RUNNER_TEMP/BD-Embalses.zip"
+          # Recorded only once the build has succeeded, so a failed build is
+          # retried the next day rather than skipped.
+          echo "${{ steps.fetch.outputs.sha256 }}" > data/source.sha256
 
       - name: Rebuild the copy-and-paste page
+        if: steps.fetch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: python3 scripts/paste_page.py
 
       - name: Commit the new payload
+        if: steps.fetch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: |
-          if git diff --quiet -- docs/trmnl.json data/reservoirs.json docs/paste.html; then
+          if git diff --quiet -- docs/trmnl.json data/reservoirs.json docs/paste.html data/source.sha256; then
             echo "No change since the last run."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/trmnl.json data/reservoirs.json docs/paste.html
+          git add docs/trmnl.json data/reservoirs.json docs/paste.html data/source.sha256
           git commit -m "Update reservoir data ($(date -u +%Y-%m-%d))"
           git push
 
       - name: Put the payload and paste page beside the charts
+        if: steps.fetch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: cp docs/trmnl.json docs/paste.html _site/
 
       - uses: actions/configure-pages@v5
+        if: steps.fetch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.fetch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         with:
           path: _site
 
       - name: Publish the charts
+        if: steps.fetch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         id: deploy
         uses: actions/deploy-pages@v4
