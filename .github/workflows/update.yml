@@ -55,7 +55,9 @@ jobs:
       - name: Commit the new payload
         if: steps.fetch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: |
-          if git diff --quiet -- docs/trmnl.json data/reservoirs.json docs/paste.html data/source.sha256; then
+          # status, not diff: diff ignores a file git does not track yet, such
+          # as the first data/source.sha256.
+          if [ -z "$(git status --porcelain -- docs/trmnl.json data/reservoirs.json docs/paste.html data/source.sha256)" ]; then
             echo "No change since the last run."
             exit 0
           fi
