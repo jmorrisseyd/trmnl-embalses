@@ -3,8 +3,10 @@ name: Update reservoir data
 on:
   schedule:
     # MITECO publishes its weekly bulletin database on no fixed day, so
-    # check once a day. A scheduled run stops after the download when the
-    # archive is the one last built from; a manual run always rebuilds.
+    # check once a day. A scheduled run stops after the download when neither
+    # the archive nor the build's own inputs (scripts, templates, config,
+    # reservoir table) have changed since the last build; a manual run always
+    # rebuilds.
     - cron: "20 6 * * *"
   workflow_dispatch:
 
@@ -45,8 +47,9 @@ jobs:
         run: |
           python3 scripts/embalses.py build --source "$RUNNER_TEMP/BD-Embalses.zip"
           # Recorded only once the build has succeeded, so a failed build is
-          # retried the next day rather than skipped.
-          echo "${{ steps.fetch.outputs.sha256 }}" > data/source.sha256
+          # retried the next day rather than skipped; and taken after it, so a
+          # reservoir it added to data/reservoirs.json is already counted.
+          python3 scripts/embalses.py digest --source "$RUNNER_TEMP/BD-Embalses.zip" > data/source.sha256
 
       - name: Rebuild the copy-and-paste page
         if: steps.fetch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
@@ -65,6 +68,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/trmnl.json data/reservoirs.json docs/paste.html data/source.sha256
           git commit -m "Update reservoir data ($(date -u +%Y-%m-%d))"
+          # Something else may have pushed since the checkout (TRMNL's sync
+          # bot does whenever the plugin is edited there); replay this commit
+          # on top rather than fail and leave the charts unpublished.
+          git pull --rebase --quiet
           git push
 
       - name: Put the payload and paste page beside the charts

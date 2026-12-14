@@ -4,6 +4,8 @@
 Two subcommands:
 
     search <term>   look a reservoir up by name and print its id
+    fetch           download the database; say whether a rebuild is needed
+    digest          print the fingerprint fetch compares against
     build           download the database -> docs/trmnl.json
 
 The source is the weekly Boletín Hidrológico of the Ministerio para la
@@ -321,31 +323,68 @@ def command_search(args):
 #   v   hm3 stored   c   hm3 total   d  hm3 change this week
 #   p   % full       ly  % same week last year     a  % ten-year average
 
+# Besides MITECO's archive, what a build's output depends on: change any of
+# these and the next scheduled run rebuilds, even if MITECO has not updated.
+BUILD_INPUTS = ("config.json", "data/reservoirs.json", "scripts", "src")
+
+
+def inputs_digest(blob):
+    """SHA-256 over the archive and every file in BUILD_INPUTS, in a fixed order."""
+    digest = hashlib.sha256(blob)
+    paths = []
+    for name in BUILD_INPUTS:
+        path = os.path.join(ROOT, name)
+        if os.path.isdir(path):
+            for folder, dirs, files in os.walk(path):
+                dirs[:] = sorted(d for d in dirs if d != "__pycache__")
+                paths += [os.path.join(folder, f) for f in sorted(files)
+                          if not f.endswith(".pyc")]
+        elif os.path.exists(path):
+            paths.append(path)
+    for path in paths:
+        # The name as well as the content, so a renamed file counts as a change.
+        digest.update(os.path.relpath(path, ROOT).replace(os.sep, "/").encode() + b"\0")
+        with open(path, "rb") as fh:
+            digest.update(fh.read())
+    return digest.hexdigest()
+
+
 def command_fetch(args):
-    """Download the database and say whether it differs from the last build.
+    """Download the database and say whether a build would differ from the last.
 
     MITECO updates the archive about once a week, but the workflow runs daily.
-    Comparing a SHA-256 of the archive with the one recorded after the last
+    Comparing a SHA-256 of the archive and the build's own inputs (the scripts,
+    templates, config and reservoir table) with the one recorded after the last
     successful build lets the other six days stop here, before installing
-    mdbtools, reading 222 MB and redrawing every chart.
+    mdbtools, reading 222 MB and redrawing every chart, while a pushed change
+    to the code or settings is still published by the next scheduled run.
     """
     blob = download(DATABASE_URL)
     with open(args.save, "wb") as fh:
         fh.write(blob)
-    digest = hashlib.sha256(blob).hexdigest()
+    digest = inputs_digest(blob)
     try:
         with open(args.stamp, encoding="utf-8") as fh:
             previous = fh.read().strip()
     except FileNotFoundError:
         previous = ""
     changed = digest != previous
-    print(f"Fetched {len(blob) // 1024} kB, sha256 {digest[:12]}: "
+    print(f"Fetched {len(blob) // 1024} kB; inputs sha256 {digest[:12]}: "
           f"{'new since the last build' if changed else 'same as the last build'}",
           file=sys.stderr)
     # Steps after this one read these through ${{ steps.<id>.outputs }}.
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
             fh.write(f"changed={'true' if changed else 'false'}\nsha256={digest}\n")
+    return 0
+
+
+def command_digest(args):
+    """Print the inputs' SHA-256 for a local archive: what the workflow records
+    in data/source.sha256 once a build succeeds. Taken after the build, so a
+    reservoir the build added to data/reservoirs.json is already counted."""
+    with open(args.source, "rb") as fh:
+        print(inputs_digest(fh.read()))
     return 0
 
 
@@ -500,8 +539,13 @@ def main(argv=None):
                                                 "with the one last built from")
     fetch.add_argument("--save", required=True, help="where to save the .zip")
     fetch.add_argument("--stamp", default=os.path.join(ROOT, "data", "source.sha256"),
-                       help="file holding the SHA-256 of the last archive built from")
+                       help="file holding the SHA-256 of the inputs last built from")
     fetch.set_defaults(func=command_fetch)
+
+    digest = subparsers.add_parser("digest", help="print the inputs' SHA-256 for a "
+                                                  "local archive")
+    digest.add_argument("--source", required=True, help="the BD-Embalses .zip")
+    digest.set_defaults(func=command_digest)
 
     build = subparsers.add_parser("build", help="write the TRMNL JSON payload")
     build.add_argument("--config", default=os.path.join(ROOT, "config.json"))

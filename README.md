@@ -91,10 +91,12 @@ Push this repository to GitHub and enable Actions. The workflow in
 it once by hand first (Actions → Update reservoir data → Run workflow).
 
 MITECO updates its archive about once a week, so a scheduled run first downloads
-it (`embalses.py fetch`) and compares its SHA-256 with `data/source.sha256`,
-recorded after the last successful build. When they match it stops there: no
-mdbtools, no rebuild, no republishing the charts. A manual run always rebuilds,
-which is what you want after changing the scripts or templates.
+it (`embalses.py fetch`) and takes one SHA-256 over the archive and the build's
+own inputs: `scripts/`, `src/`, `config.json` and `data/reservoirs.json`. It
+compares that with `data/source.sha256`, recorded after the last successful
+build. When they match it stops there: no mdbtools, no rebuild, no republishing
+the charts. So a pushed change to the code or settings is published by the next
+scheduled run even when MITECO has not updated; a manual run always rebuilds.
 
 Your polling URL is then either of these — the raw URL needs no extra setup, the
 Pages URL needs Settings → Pages → Source → **GitHub Actions**, which the charts

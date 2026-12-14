@@ -52,7 +52,8 @@ class Canvas:
         return self.top + (1 - percent / 100.0) * (self.height - self.top - self.bottom)
 
     def path(self, pairs):
-        """'M x y L x y ...' through (fraction, percent) pairs, broken at gaps."""
+        """'M x y L x y ...' through (fraction, percent) pairs, broken at gaps
+        (a pair whose percent is None)."""
         parts, pen_down = [], False
         for fraction, percent in pairs:
             if percent is None:
@@ -140,8 +141,27 @@ def annual_svg(points, latest, canvas=FULL):
     weeks = [jan1 + timedelta(days=7 * k) for k in range(53) if 7 * k < days]
 
     def year_line(offset, until=None):
-        return [((day - jan1).days / days, _percent(points, _years_back(day, offset)))
-                for day in weeks if not until or day <= until]
+        """The readings of `year - offset`, at their own dates on this year's axis.
+
+        Drawn from the readings themselves rather than sampled on a weekly grid
+        from 1 January: MITECO reads on Tuesdays, so a grid point is up to three
+        days off and the last one can fall nearer the previous reading than the
+        latest, leaving the line a week short of the figure above the chart.
+        """
+        start = date(year - offset, 1, 1)
+        span = (date(year - offset + 1, 1, 1) - start).days
+        pairs, previous = [], None
+        for when in sorted(w for w in points if w.year == year - offset):
+            if until and when > until:
+                break
+            capacity, volume = points[when]
+            if not capacity:
+                continue
+            if previous and (when - previous).days > 10:
+                pairs.append((None, None))  # a missing reading: break the line
+            pairs.append(((when - start).days / span, 100.0 * volume / capacity))
+            previous = when
+        return pairs
 
     average, low, high = [], [], []
     for day in weeks:
@@ -249,7 +269,6 @@ def historic_svg(points, canvas=FULL, start=None):
 
 
 def write_charts(series_by_id, latest, outdir):
-    """Write every chart, in both sizes, for every reservoir; returns how many."""
     """Write every chart, in every size, for every reservoir.
 
     The half-width history charts are also drawn from each later year in which
