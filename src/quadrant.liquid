@@ -1,5 +1,5 @@
 {% assign heading = trmnl.plugin_settings.custom_fields_values.heading | default: title | default: "Embalses" %}
-{% comment %} The payload carries every reservoir embalses.net reports weekly, as
+{% comment %} The payload carries every reservoir in MITECO's weekly bulletin, as
    short keys holding plain numbers, because TRMNL caps a polling payload at
    100 kB: n name, b basin, pv province, r river, v hm3 stored, c hm3 total,
    d hm3 change this week, p % full, ly % same week last year, a % ten-year
