@@ -167,7 +167,9 @@
   /* The charts are SVG drawn in greys by scripts/charts.py at 760x300, so they
      scale to the full width without blurring. */
   .emb-chart { display: block; flex: none; width: 100%; height: auto; }
-  .emb-pic { display: block; flex: none; width: 100%; }
+  /* The X renders 1872px wide, the OG 800px: wide screens get the taller chart. */
+  .emb-only-lg { display: none; }
+  @media (min-width: 1200px) { .emb-only-md { display: none; } .emb-only-lg { display: block; } }
 &lt;/style&gt;
 
 {% if shown == 0 %}
@@ -276,15 +278,12 @@
             &lt;/div&gt;
             &lt;span class=&quot;value value--small value--tnums&quot;&gt;{{ r.p | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%&lt;/span&gt;
           &lt;/div&gt;
-          {% comment %} The X renders 1872px wide and has the height for a taller
-             chart; the OG renders 800px wide. A &lt;picture&gt; source lets each
-             screen download only the chart it shows (an image hidden with CSS
-             is still downloaded). {% endcomment %}
-          &lt;picture class=&quot;emb-pic&quot;&gt;
-            &lt;source media=&quot;(min-width: 1200px)&quot; srcset=&quot;{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2-lg{{ chart_from }}.svg&quot; /&gt;
-            &lt;img class=&quot;emb-chart&quot; src=&quot;{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2{{ chart_from }}.svg&quot;
-                 alt=&quot;Gráfico del embalse {{ r.n }}&quot; /&gt;
-          &lt;/picture&gt;
+          {% comment %} The X has the height for a taller chart;
+             only the width tells the two apart, so a media query picks. {% endcomment %}
+          &lt;img class=&quot;emb-chart emb-only-md&quot; src=&quot;{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2{{ chart_from }}.svg&quot;
+               alt=&quot;Gráfico del embalse {{ r.n }}&quot; /&gt;
+          &lt;img class=&quot;emb-chart emb-only-lg&quot; src=&quot;{{ charts_base }}{{ r.id }}-{{ chart_kind }}-2-lg{{ chart_from }}.svg&quot;
+               alt=&quot;Gráfico del embalse {{ r.n }}&quot; /&gt;
           &lt;span class=&quot;label label--small&quot;&gt;Semana {% if r.d &gt; 0 %}▲ +{% elsif r.d &lt; 0 %}▼ {% else %}▬ {% endif %}{{ r.d }} hm&amp;sup3; &amp;middot; {{ last_year_label | default: &quot;Año pasado&quot; }} {% if r.ly %}{{ r.ly | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%{% else %}—{% endif %} &amp;middot; Media {% if r.a %}{{ r.a | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%{% else %}—{% endif %}&lt;/span&gt;
         &lt;/div&gt;
       {% endfor %}

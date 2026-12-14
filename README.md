@@ -189,10 +189,10 @@ years:
 | `<id>-anual-2.svg`, `<id>-historico-2.svg` | the OG, 560x340 |
 | `<id>-anual-2-lg.svg`, `<id>-historico-2-lg.svg` | the TRMNL X, 560x680, tall enough to fill its screen |
 
-The template picks between the two with a `<picture>` element whose source
-has a width media query (the X renders 1872px wide, the OG 800px), so each
-screen downloads only the chart it shows; an image hidden with CSS would still
-be downloaded.
+The template picks between the two with a width media query in CSS (the X
+renders 1872px wide, the OG 800px). Both images are in the page, so TRMNL's
+renderer fetches both and hides one; a `<picture>` element would fetch only
+one, but TRMNL's renderer showed the X the OG's chart with it (December 2026).
 
 Two history charts side by side both start at the later of the pair's first
 years on record (`h` in the payload), so their time axes line up. The charts
