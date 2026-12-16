@@ -28,6 +28,7 @@ Standard library only.
 
 import os
 from datetime import date, timedelta
+from math import fsum  # exact, so every Python version draws the same chart
 from xml.sax.saxutils import escape
 
 MONTHS = "EFMAMJJASOND"
@@ -169,7 +170,7 @@ def annual_svg(points, latest, canvas=FULL):
                   if v is not None]
         fraction = (day - jan1).days / days
         if len(values) >= 7:
-            average.append((fraction, sum(values) / len(values)))
+            average.append((fraction, fsum(values) / len(values)))
             low.append((fraction, min(values)))
             high.append((fraction, max(values)))
         else:
@@ -236,7 +237,7 @@ def historic_svg(points, canvas=FULL, start=None):
         if previous and fraction(key) - fraction(previous) > 1.5 / span:
             pairs.append((None, None))
         values = months[key]
-        pairs.append((fraction(key), sum(values) / len(values)))
+        pairs.append((fraction(key), fsum(values) / len(values)))
         previous = key
 
     c = canvas
@@ -248,7 +249,7 @@ def historic_svg(points, canvas=FULL, start=None):
     out += c.grid()
     out.append(f"<path d='{c.path(pairs)}' fill='none' stroke='#000' stroke-width='2.5' "
                f"stroke-linejoin='round'/>")
-    mean = sum(p for _, p in area) / len(area)
+    mean = fsum(p for _, p in area) / len(area)
     out.append(f"<line x1='{c.x(fraction(keys[0])):.1f}' x2='{c.width - c.right}' y1='{c.y(mean):.1f}' "
                f"y2='{c.y(mean):.1f}' stroke='#000' stroke-width='1.5' stroke-dasharray='7 4'/>")
     out += c.legend([(f"Media {mean:.0f}%", "stroke='#000' stroke-width='1.5' "

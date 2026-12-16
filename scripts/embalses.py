@@ -34,6 +34,7 @@ import hashlib
 import http.client
 import io
 import json
+import math
 import os
 import re
 import shutil
@@ -214,7 +215,9 @@ def history(points, when):
     past = [percent_near(points, same_week(when, k)) for k in range(1, 11)]
     past = [p for p in past if p is not None]
     # Only call it a ten-year average when most of the ten years are there.
-    average = sum(past) / len(past) if len(past) >= 7 else None
+    # fsum, not sum: Python 3.12 made sum() more precise, so the two versions
+    # could round the same average to different tenths.
+    average = math.fsum(past) / len(past) if len(past) >= 7 else None
     return last_year, average
 
 
@@ -267,6 +270,51 @@ def save_table(path, table):
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(table, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
+
+
+def same_reservoir(record, points, when):
+    """Whether `points` is the history `record` was published from on `when`."""
+    if when not in points:
+        return False
+    capacity, volume = points[when]
+    last_year = percent_near(points, same_week(when, 1))
+    return (number(capacity) == record.get("c") and number(volume) == record.get("v")
+            and min(points).year == record.get("h")
+            and (None if last_year is None else round(last_year, 1)) == record.get("ly"))
+
+
+def find_renames(table, current, old):
+    """Pair reservoirs that vanished from MITECO's data with new names for them.
+
+    A rename relabels the whole history, so the new name's figures for the last
+    published week equal the ones published under the old name. Only a pairing
+    that is unique both ways counts: giving an id to the wrong reservoir would
+    be worse than reporting it missing. Returns [(entry, new key)].
+    """
+    try:
+        when = date.fromisoformat(old["as_of"])
+        records = {r["id"]: r for r in old["reservoirs"]}
+    except (TypeError, KeyError, ValueError):
+        return []
+    keys = {(e["miteco_basin"], e["miteco_name"]) for e in table}
+    gone = [e for e in table if (e["miteco_basin"], e["miteco_name"]) not in current
+            and e["id"] in records]
+    new = [key for key in current if key not in keys]
+    matches = {}
+    for entry in gone:
+        found = [key for key in new if same_reservoir(records[entry["id"]], current[key], when)]
+        # When MITECO renames a basin, its reservoirs keep their own names.
+        same_name = [key for key in found if key[1] == entry["miteco_name"]]
+        matches[entry["id"]] = same_name or found
+    claims = [key for found in matches.values() for key in found]
+    return [(entry, matches[entry["id"]][0]) for entry in gone
+            if len(matches[entry["id"]]) == 1 and claims.count(matches[entry["id"]][0]) == 1]
+
+
+def warn(message):
+    """Print a warning, as an annotation on the run's page in GitHub Actions."""
+    prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "WARNING: "
+    print(prefix + message, file=sys.stderr)
 
 
 def reconcile(table, current_keys):
@@ -404,12 +452,29 @@ def command_build(args):
     previous_dates = sorted({w for p in current.values() for w in p if w < latest})
     previous = previous_dates[-1] if previous_dates else None
 
+    old = None
+    if os.path.exists(args.out):
+        try:
+            with open(args.out, encoding="utf-8") as fh:
+                old = json.load(fh)
+        except (OSError, ValueError):
+            old = None
+
+    # Changed in memory only; saved further down, once the checks have passed.
     table = load_table(args.table)
+    renamed = find_renames(table, current, old)
+    for entry, (basin, name) in renamed:
+        warn(f"MITECO renamed {entry['miteco_name']} ({entry['miteco_basin']}) to "
+             f"{name} ({basin}); it keeps id {entry['id']}")
+        entry["miteco_basin"], entry["miteco_name"] = basin, name
     known, added = reconcile(table, current.keys())
     if added:
-        save_table(args.table, table)
-        print(f"New in MITECO's data: " + ", ".join(
+        print("New in MITECO's data: " + ", ".join(
             f"{e['name']} ({e['id']})" for e in added), file=sys.stderr)
+    missing = [e for e in table if (e["miteco_basin"], e["miteco_name"]) not in current]
+    if missing:
+        warn(f"No figures for {latest.isoformat()}, so not published: " + ", ".join(
+            f"{e['name']} ({e['id']})" for e in missing))
 
     reservoirs = []
     totals = {"capacity": 0.0, "volume": 0.0, "previous": 0.0}
@@ -444,12 +509,6 @@ def command_build(args):
         reservoirs.append(record)
     reservoirs.sort(key=lambda r: fold(r["n"]))
 
-    if args.charts:
-        written, _ = charts.write_charts(
-            {known[key]["id"]: points for key, points in current.items()},
-            latest, args.charts)
-        print(f"Drew {written} charts into {args.charts}", file=sys.stderr)
-
     national_change = totals["volume"] - totals["previous"]
     national = {
         "percent_text": format_number(100.0 * totals["volume"] / totals["capacity"], 1, locale),
@@ -480,13 +539,6 @@ def command_build(args):
     # MITECO publishes once a week, so most daily runs produce the same figures
     # with a fresh timestamp. Keep the old timestamp then, and the Action has
     # nothing to commit instead of committing noise.
-    old = None
-    if os.path.exists(args.out):
-        try:
-            with open(args.out, encoding="utf-8") as fh:
-                old = json.load(fh)
-        except (OSError, ValueError):
-            old = None
     unchanged = False
     if old:
         strip = lambda p: {k: v for k, v in p.items() if k != "generated_at"}
@@ -511,6 +563,16 @@ def command_build(args):
               file=sys.stderr)
         return 1
 
+    # Every check has passed: only now touch any file, so a refused build leaves
+    # the charts, the reservoir table and the payload as they were.
+    if args.charts:
+        written, _ = charts.write_charts(
+            {known[key]["id"]: points for key, points in current.items()},
+            latest, args.charts)
+        print(f"Drew {written} charts into {args.charts}", file=sys.stderr)
+
+    if added or renamed:
+        save_table(args.table, table)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"))

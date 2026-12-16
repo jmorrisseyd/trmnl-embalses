@@ -81,7 +81,10 @@ library only — no `pip install` needed, here or in the Action. Pass
 
 A reservoir MITECO starts reporting is added to `data/reservoirs.json` with a
 new id from 5000 up; give it a nicer name, province and river there by hand if
-you like.
+you like. One that MITECO renames keeps its id, when its figures for the last
+published week identify it beyond doubt. One that drops out of the data gets a
+warning on the Action's run page, and the screens that show it say
+"871 sin datos" beside the date.
 
 ### 2. Publish the JSON
 

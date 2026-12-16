@@ -24,7 +24,10 @@
 {% assign selection = trmnl.plugin_settings.custom_fields_values.reservoir_ids | default: default_ids %}
 {% assign wanted = selection | split: "," %}
 {% assign list = "" | split: "," %}
-{% for token in wanted %}{% assign key = token | strip %}{% assign found = reservoirs | where: "id", key %}{% assign list = list | concat: found %}{% endfor %}
+{% comment %} An id with no figures this week is named in the title bar, rather
+   than just leaving one reservoir fewer on the screen. {% endcomment %}
+{% assign missing = "" %}
+{% for token in wanted %}{% assign key = token | strip %}{% assign found = reservoirs | where: "id", key %}{% assign list = list | concat: found %}{% if key != "" and found.size == 0 %}{% if missing != "" %}{% assign missing = missing | append: ", " %}{% endif %}{% assign missing = missing | append: key %}{% endif %}{% endfor %}
 {% assign shown = list.size | default: 0 %}
 
 <style>
@@ -229,5 +232,5 @@
 
 <div class="title_bar">
   <span class="title">{{ heading }}</span>
-  <span class="instance">{{ as_of_label }}</span>
+  <span class="instance">{% if missing != "" %}{{ missing | escape | truncate: 24 }} sin datos &middot; {% endif %}{{ as_of_label }}</span>
 </div>

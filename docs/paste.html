@@ -147,7 +147,10 @@
 {% assign selection = trmnl.plugin_settings.custom_fields_values.reservoir_ids | default: default_ids %}
 {% assign wanted = selection | split: &quot;,&quot; %}
 {% assign list = &quot;&quot; | split: &quot;,&quot; %}
-{% for token in wanted %}{% assign key = token | strip %}{% assign found = reservoirs | where: &quot;id&quot;, key %}{% assign list = list | concat: found %}{% endfor %}
+{% comment %} An id with no figures this week is named in the title bar, rather
+   than just leaving one reservoir fewer on the screen. {% endcomment %}
+{% assign missing = &quot;&quot; %}
+{% for token in wanted %}{% assign key = token | strip %}{% assign found = reservoirs | where: &quot;id&quot;, key %}{% assign list = list | concat: found %}{% if key != &quot;&quot; and found.size == 0 %}{% if missing != &quot;&quot; %}{% assign missing = missing | append: &quot;, &quot; %}{% endif %}{% assign missing = missing | append: key %}{% endif %}{% endfor %}
 {% assign shown = list.size | default: 0 %}
 
 &lt;style&gt;
@@ -352,7 +355,7 @@
 
 &lt;div class=&quot;title_bar&quot;&gt;
   &lt;span class=&quot;title&quot;&gt;{{ heading }}&lt;/span&gt;
-  &lt;span class=&quot;instance&quot;&gt;{{ as_of_label }}&lt;/span&gt;
+  &lt;span class=&quot;instance&quot;&gt;{% if missing != &quot;&quot; %}{{ missing | escape | truncate: 24 }} sin datos &amp;middot; {% endif %}{{ as_of_label }}&lt;/span&gt;
 &lt;/div&gt;</pre>
     </div>
   </section>
@@ -376,7 +379,10 @@
 {% assign selection = trmnl.plugin_settings.custom_fields_values.reservoir_ids | default: default_ids %}
 {% assign wanted = selection | split: &quot;,&quot; %}
 {% assign list = &quot;&quot; | split: &quot;,&quot; %}
-{% for token in wanted %}{% assign key = token | strip %}{% assign found = reservoirs | where: &quot;id&quot;, key %}{% assign list = list | concat: found %}{% endfor %}
+{% comment %} An id with no figures this week is named in the title bar, rather
+   than just leaving one reservoir fewer on the screen. {% endcomment %}
+{% assign missing = &quot;&quot; %}
+{% for token in wanted %}{% assign key = token | strip %}{% assign found = reservoirs | where: &quot;id&quot;, key %}{% assign list = list | concat: found %}{% if key != &quot;&quot; and found.size == 0 %}{% if missing != &quot;&quot; %}{% assign missing = missing | append: &quot;, &quot; %}{% endif %}{% assign missing = missing | append: key %}{% endif %}{% endfor %}
 {% assign shown = list.size | default: 0 %}
 
 &lt;style&gt;
@@ -446,7 +452,7 @@
 
 &lt;div class=&quot;title_bar title_bar--small&quot;&gt;
   &lt;span class=&quot;title&quot;&gt;{{ heading }}&lt;/span&gt;
-  &lt;span class=&quot;instance&quot;&gt;{{ as_of_label }}&lt;/span&gt;
+  &lt;span class=&quot;instance&quot;&gt;{% if missing != &quot;&quot; %}{{ missing | escape | truncate: 24 }} sin datos &amp;middot; {% endif %}{{ as_of_label }}&lt;/span&gt;
 &lt;/div&gt;</pre>
     </div>
   </section>
@@ -470,7 +476,10 @@
 {% assign selection = trmnl.plugin_settings.custom_fields_values.reservoir_ids | default: default_ids %}
 {% assign wanted = selection | split: &quot;,&quot; %}
 {% assign list = &quot;&quot; | split: &quot;,&quot; %}
-{% for token in wanted %}{% assign key = token | strip %}{% assign found = reservoirs | where: &quot;id&quot;, key %}{% assign list = list | concat: found %}{% endfor %}
+{% comment %} An id with no figures this week is named in the title bar, rather
+   than just leaving one reservoir fewer on the screen. {% endcomment %}
+{% assign missing = &quot;&quot; %}
+{% for token in wanted %}{% assign key = token | strip %}{% assign found = reservoirs | where: &quot;id&quot;, key %}{% assign list = list | concat: found %}{% if key != &quot;&quot; and found.size == 0 %}{% if missing != &quot;&quot; %}{% assign missing = missing | append: &quot;, &quot; %}{% endif %}{% assign missing = missing | append: key %}{% endif %}{% endfor %}
 {% assign shown = list.size | default: 0 %}
 
 &lt;style&gt;
@@ -552,7 +561,7 @@
 
 &lt;div class=&quot;title_bar&quot;&gt;
   &lt;span class=&quot;title&quot;&gt;{{ heading }}&lt;/span&gt;
-  &lt;span class=&quot;instance&quot;&gt;{{ as_of_label }}&lt;/span&gt;
+  &lt;span class=&quot;instance&quot;&gt;{% if missing != &quot;&quot; %}{{ missing | escape | truncate: 24 }} sin datos &amp;middot; {% endif %}{{ as_of_label }}&lt;/span&gt;
 &lt;/div&gt;</pre>
     </div>
   </section>
@@ -576,7 +585,10 @@
 {% assign selection = trmnl.plugin_settings.custom_fields_values.reservoir_ids | default: default_ids %}
 {% assign wanted = selection | split: &quot;,&quot; %}
 {% assign list = &quot;&quot; | split: &quot;,&quot; %}
-{% for token in wanted %}{% assign key = token | strip %}{% assign found = reservoirs | where: &quot;id&quot;, key %}{% assign list = list | concat: found %}{% endfor %}
+{% comment %} An id with no figures this week is named in the title bar, rather
+   than just leaving one reservoir fewer on the screen. {% endcomment %}
+{% assign missing = &quot;&quot; %}
+{% for token in wanted %}{% assign key = token | strip %}{% assign found = reservoirs | where: &quot;id&quot;, key %}{% assign list = list | concat: found %}{% if key != &quot;&quot; and found.size == 0 %}{% if missing != &quot;&quot; %}{% assign missing = missing | append: &quot;, &quot; %}{% endif %}{% assign missing = missing | append: key %}{% endif %}{% endfor %}
 {% assign shown = list.size | default: 0 %}
 
 &lt;style&gt;
@@ -634,7 +646,7 @@
 
 &lt;div class=&quot;title_bar title_bar--small&quot;&gt;
   &lt;span class=&quot;title&quot;&gt;{{ heading }}&lt;/span&gt;
-  &lt;span class=&quot;instance&quot;&gt;{{ as_of_label }}&lt;/span&gt;
+  &lt;span class=&quot;instance&quot;&gt;{% if missing != &quot;&quot; %}{{ missing | escape | truncate: 24 }} sin datos &amp;middot; {% endif %}{{ as_of_label }}&lt;/span&gt;
 &lt;/div&gt;</pre>
     </div>
   </section>
