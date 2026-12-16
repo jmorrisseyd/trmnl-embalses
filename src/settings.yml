@@ -63,4 +63,4 @@ custom_fields:
   default: espana
 name: Embalses
 description: Estado de los embalses españoles
-refresh_interval: 1440
+refresh_interval: 720
