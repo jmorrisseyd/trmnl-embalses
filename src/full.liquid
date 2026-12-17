@@ -14,11 +14,15 @@
    would not match it. "si" is what the earlier yes/no version of this field
    stored, kept working so an older plugin does not go blank. "Entradas" was the
    embalses.net inflow chart, which MITECO's data cannot redraw, so it shows the
-   annual one. No charts_url in the payload means no charts. {% endcomment %}
+   past year. "anual" is the past year too: it was the calendar year when the
+   setting was named. 3a, 5a and 10a are the past 3, 5 and 10 years. No charts_url in the payload means no charts. {% endcomment %}
 {% assign chart_field = trmnl.plugin_settings.custom_fields_values.chart | default: "ninguno" | downcase %}
 {% assign chart_kind = "" %}
 {% if chart_field contains "anual" or chart_field contains "entrada" or chart_field == "si" or chart_field == "sí" %}{% assign chart_kind = "anual" %}
-{% elsif chart_field contains "hist" %}{% assign chart_kind = "historico" %}{% endif %}
+{% elsif chart_field contains "hist" %}{% assign chart_kind = "historico" %}
+{% elsif chart_field contains "10" %}{% assign chart_kind = "10a" %}
+{% elsif chart_field contains "5" %}{% assign chart_kind = "5a" %}
+{% elsif chart_field contains "3" %}{% assign chart_kind = "3a" %}{% endif %}
 {% assign charts_base = charts_url | default: "" %}
 {% if charts_base == "" %}{% assign chart_kind = "" %}{% endif %}
 {% assign selection = trmnl.plugin_settings.custom_fields_values.reservoir_ids | default: default_ids %}
@@ -69,9 +73,9 @@
       <span class="value value--large value--tnums">{{ r.p | round: 1 | replace: ".", "," }}%</span>
     </div>
 
-    {% comment %} Annual shows this year against the last two and the ten-year
-       average and range — what the stat tiles say in the plain view, so those
-       go. Histórico is monthly means since 1988. Both are drawn from MITECO's
+    {% comment %} The past year is shown against the two before it and the
+       ten-year average and range — what the stat tiles say in the plain view,
+       so those go; longer periods against the average alone. Histórico is monthly means since 1988. All are drawn from MITECO's
        data by scripts/charts.py and published with GitHub Pages. {% endcomment %}
     <img class="emb-chart" src="{{ charts_base }}{{ r.id }}-{{ chart_kind }}.svg"
          alt="Gráfico del embalse {{ r.n }}" />
@@ -147,6 +151,13 @@
          its chart drawn from that year. {% endcomment %}
       {% assign pair_start = 0 %}
       {% for r in list %}{% if r.h and r.h > pair_start %}{% assign pair_start = r.h %}{% endif %}{% endfor %}
+      {% comment %} The 3, 5 and 10 year charts end on the same day, so they line
+         up already. If one reservoir has no data that far back, both drop to
+         the longest period that the two of them cover. {% endcomment %}
+      {% assign pair_years = as_of | slice: 0, 4 | minus: pair_start %}
+      {% if chart_kind == "10a" and pair_years < 10 %}{% assign chart_kind = "5a" %}{% endif %}
+      {% if chart_kind == "5a" and pair_years < 5 %}{% assign chart_kind = "3a" %}{% endif %}
+      {% if chart_kind == "3a" and pair_years < 3 %}{% assign chart_kind = "anual" %}{% endif %}
       {% for r in list %}
         {% assign chart_from = "" %}
         {% if chart_kind == "historico" and r.h and r.h < pair_start %}{% assign chart_from = pair_start | prepend: "-" %}{% endif %}

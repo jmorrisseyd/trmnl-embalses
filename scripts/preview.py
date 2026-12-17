@@ -97,7 +97,7 @@ def main():
     parser.add_argument("--footer", default="españa", help="footer field: españa, conjunto or ninguno")
     parser.add_argument("--heading", default="Embalses", help="heading field")
     parser.add_argument("--chart", default="ninguno",
-                        help="chart field: ninguno, anual or historico")
+                        help="chart field: ninguno, anual, 3a, 5a, 10a or historico")
     parser.add_argument("--device", default="og", choices=sorted(DEVICES),
                         help="the screen to render for")
     args = parser.parse_args()

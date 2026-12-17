@@ -90,10 +90,13 @@
 - keyname: chart
   name: Gráfico
   field_type: select
-  description: Qué gráfico mostrar cuando hay uno o dos embalses seleccionados (con dos, uno al lado del otro). Anual compara este año con los dos anteriores y con la media y el rango de los últimos 10 años; Histórico son medias mensuales desde 1988. Dibujados con los datos del MITECO.
+  description: Qué gráfico mostrar cuando hay uno o dos embalses seleccionados (con dos, uno al lado del otro). Último año compara los últimos 12 meses con la media y el rango de 10 años; 3, 5 y 10 años muestran cada semana junto a esa media; Histórico son medias mensuales desde 1988. Dibujados con los datos del MITECO.
   options:
     - Ninguno
-    - Anual
+    - Último año: anual
+    - 3 años: 3a
+    - 5 años: 5a
+    - 10 años: 10a
     - &quot;Histórico&quot;
   default: ninguno
 - keyname: heading
@@ -137,11 +140,15 @@
    would not match it. &quot;si&quot; is what the earlier yes/no version of this field
    stored, kept working so an older plugin does not go blank. &quot;Entradas&quot; was the
    embalses.net inflow chart, which MITECO&#x27;s data cannot redraw, so it shows the
-   annual one. No charts_url in the payload means no charts. {% endcomment %}
+   past year. &quot;anual&quot; is the past year too: it was the calendar year when the
+   setting was named. 3a, 5a and 10a are the past 3, 5 and 10 years. No charts_url in the payload means no charts. {% endcomment %}
 {% assign chart_field = trmnl.plugin_settings.custom_fields_values.chart | default: &quot;ninguno&quot; | downcase %}
 {% assign chart_kind = &quot;&quot; %}
 {% if chart_field contains &quot;anual&quot; or chart_field contains &quot;entrada&quot; or chart_field == &quot;si&quot; or chart_field == &quot;sí&quot; %}{% assign chart_kind = &quot;anual&quot; %}
-{% elsif chart_field contains &quot;hist&quot; %}{% assign chart_kind = &quot;historico&quot; %}{% endif %}
+{% elsif chart_field contains &quot;hist&quot; %}{% assign chart_kind = &quot;historico&quot; %}
+{% elsif chart_field contains &quot;10&quot; %}{% assign chart_kind = &quot;10a&quot; %}
+{% elsif chart_field contains &quot;5&quot; %}{% assign chart_kind = &quot;5a&quot; %}
+{% elsif chart_field contains &quot;3&quot; %}{% assign chart_kind = &quot;3a&quot; %}{% endif %}
 {% assign charts_base = charts_url | default: &quot;&quot; %}
 {% if charts_base == &quot;&quot; %}{% assign chart_kind = &quot;&quot; %}{% endif %}
 {% assign selection = trmnl.plugin_settings.custom_fields_values.reservoir_ids | default: default_ids %}
@@ -192,9 +199,9 @@
       &lt;span class=&quot;value value--large value--tnums&quot;&gt;{{ r.p | round: 1 | replace: &quot;.&quot;, &quot;,&quot; }}%&lt;/span&gt;
     &lt;/div&gt;
 
-    {% comment %} Annual shows this year against the last two and the ten-year
-       average and range — what the stat tiles say in the plain view, so those
-       go. Histórico is monthly means since 1988. Both are drawn from MITECO&#x27;s
+    {% comment %} The past year is shown against the two before it and the
+       ten-year average and range — what the stat tiles say in the plain view,
+       so those go; longer periods against the average alone. Histórico is monthly means since 1988. All are drawn from MITECO&#x27;s
        data by scripts/charts.py and published with GitHub Pages. {% endcomment %}
     &lt;img class=&quot;emb-chart&quot; src=&quot;{{ charts_base }}{{ r.id }}-{{ chart_kind }}.svg&quot;
          alt=&quot;Gráfico del embalse {{ r.n }}&quot; /&gt;
@@ -270,6 +277,13 @@
          its chart drawn from that year. {% endcomment %}
       {% assign pair_start = 0 %}
       {% for r in list %}{% if r.h and r.h &gt; pair_start %}{% assign pair_start = r.h %}{% endif %}{% endfor %}
+      {% comment %} The 3, 5 and 10 year charts end on the same day, so they line
+         up already. If one reservoir has no data that far back, both drop to
+         the longest period that the two of them cover. {% endcomment %}
+      {% assign pair_years = as_of | slice: 0, 4 | minus: pair_start %}
+      {% if chart_kind == &quot;10a&quot; and pair_years &lt; 10 %}{% assign chart_kind = &quot;5a&quot; %}{% endif %}
+      {% if chart_kind == &quot;5a&quot; and pair_years &lt; 5 %}{% assign chart_kind = &quot;3a&quot; %}{% endif %}
+      {% if chart_kind == &quot;3a&quot; and pair_years &lt; 3 %}{% assign chart_kind = &quot;anual&quot; %}{% endif %}
       {% for r in list %}
         {% assign chart_from = &quot;&quot; %}
         {% if chart_kind == &quot;historico&quot; and r.h and r.h &lt; pair_start %}{% assign chart_from = pair_start | prepend: &quot;-&quot; %}{% endif %}

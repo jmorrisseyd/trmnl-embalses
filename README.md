@@ -175,24 +175,25 @@ plenty — the source data only changes weekly.
 ## The charts
 
 The **Gráfico** field picks a chart to show when one or two reservoirs are
-selected — with two, they sit side by side with a chart each. `scripts/charts.py` draws both for every reservoir from MITECO's
+selected — with two, they sit side by side with a chart each. `scripts/charts.py` draws them all for every reservoir from MITECO's
 weekly history during the build, as SVG in greys that suit the screen:
 
 | Choice | File | What it shows |
 |--------|------|---------------|
-| Anual | `charts/<id>-anual.svg` | This year week by week against the last two years, the ten-year average, and the ten-year range shaded |
+| Último año | `charts/<id>-anual.svg` | The past 12 months week by week against the two years before, the ten-year average, and the ten-year range shaded |
+| 3, 5, 10 años | `charts/<id>-3a.svg`, `-5a`, `-10a` | The past 3, 5 or 10 years week by week, against the ten-year average |
 | Histórico | `charts/<id>-historico.svg` | Monthly means since 1988, with the long-run average |
 
 With two reservoirs selected the charts sit side by side in half-width
 versions with larger type and no title (shrinking the full-width ones would
-leave their labels unreadable on the OG). The annual one is simplified there to
-this year, the ten-year average and the ten-year range, without the two past
-years:
+leave their labels unreadable on the OG). The past-year one is simplified there
+to that year, the ten-year average and the ten-year range, without the two years
+before:
 
 | File | Used on |
 |------|---------|
-| `<id>-anual-2.svg`, `<id>-historico-2.svg` | the OG, 560x340 |
-| `<id>-anual-2-lg.svg`, `<id>-historico-2-lg.svg` | the TRMNL X, 560x680, tall enough to fill its screen |
+| `<id>-anual-2.svg`, `<id>-3a-2.svg`, … | the OG, 560x340 |
+| `<id>-anual-2-lg.svg`, `<id>-3a-2-lg.svg`, … | the TRMNL X, 560x680, tall enough to fill its screen |
 
 The template picks between the two with a width media query in CSS (the X
 renders 1872px wide, the OG 800px). Both images are in the page, so TRMNL's
@@ -204,7 +205,10 @@ years on record (`h` in the payload), so their time axes line up. The charts
 are drawn ahead of time without knowing the pairing, so every half-width
 history chart is also drawn from each later year in which some reservoir's
 record begins: `<id>-historico-2-<year>.svg` and `-2-lg-<year>.svg`. That is
-most of the roughly 12,700 files (110 MB) the build draws.
+most of the roughly 16,100 files (126 MB) the build draws. The 3, 5 and 10 year
+charts need no such versions: they all end on the latest reading. When one of a
+pair has no data that far back, the template drops both to the longest period
+the two of them cover.
 
 The workflow publishes them with **GitHub Pages** rather than committing them,
 so the repository does not grow by thousands of files a week: set Settings → Pages →
@@ -214,7 +218,8 @@ simply show no chart.
 
 Until December 2026 these were embalses.net's own images, including a third,
 **Entradas** (monthly inflows). MITECO publishes no inflow figures, so that
-choice now shows the annual chart.
+choice now shows the past year. **Anual** was the calendar year until then; the
+file and the saved setting keep that name, so existing plugins carry on working.
 
 ## Previewing without trmnlp
 

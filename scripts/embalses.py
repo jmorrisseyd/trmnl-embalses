@@ -532,7 +532,7 @@ def command_build(args):
         "national": national,
     }
     # Where the workflow publishes the charts (GitHub Pages); the full view
-    # appends "<id>-anual.svg" or "<id>-historico.svg".
+    # appends "<id>-anual.svg", "<id>-5a.svg" and so on.
     if config.get("charts_url"):
         payload["charts_url"] = config["charts_url"]
 
