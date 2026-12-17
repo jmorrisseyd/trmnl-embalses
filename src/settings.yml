@@ -6,7 +6,7 @@ static_data: ''
 polling_verb: get
 framework_version: 3.3.1
 serverless_language: ''
-refresh_interval_floor:
+refresh_interval_floor: ''
 polling_url: https://raw.githubusercontent.com/jmorrisseyd/trmnl-embalses/main/docs/trmnl.json
 polling_headers: ''
 polling_body: ''
